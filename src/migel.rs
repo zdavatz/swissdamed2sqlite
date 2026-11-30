@@ -1019,6 +1019,21 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "ArjoHuntleigh AB",
     "Soleko S.p.A.",
     "Adept Medical Limited",
+    // 30.11.2026: Corin = hip / knee implants and their reusable instrument trays (EMDN P09 / L09,
+    // 1,351 rows; "Unity knee" augments and trials -> 23.04.01, broaches / rasps -> 23.10.01,
+    // tibial ankle clamps -> 05.02.10, 645 rows); Klarity = thermoplastic radiotherapy
+    // immobilisation sheets and bolus (-> 23.21.01, 8); Monivent = neonatal resuscitation
+    // ventilation sensor masks (-> 21.07.02 Sensoren magnet, 4); Produits Dentaires = dental
+    // crowns / matrix bands (-> 15.01.03, 2); DM Orthotics = "Essentials" dynamic lycra
+    // leggings / shorts (EMDN lower-extremity orthoses, no MiGeL serial position -> 23.21.01, 30).
+    "Corin Ltd",
+    "Klarity Medical & Equipment (GZ) Co, LTD.",
+    "Monivent AB",
+    "Produits Dentaires SA",
+    "DM Orthotics Ltd",
+    // 30.11.2026 (filed between the runs): Stryker Endoscopy = arthroscopy blades, burs and
+    // cannulas; "Arthroscopic Cannula FlowPort / TransPort" -> 03.07.09.12 Sicherheits-Port-Kanüle (7).
+    "Stryker Endoscopy",
     "Metrex Research LLC",
     "Metrex Research LLC dba Orascoptic",
     "Stryker Leibinger GmbH & Co. KG",
@@ -3906,6 +3921,11 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // Sicherheits-Injektionskanüle) -> 03.05.20 Injektionshilfegerät; accessories ride the
     // device position (the Omnipod / YpsoPump precedent).
     (&["insujet"], &[], "03.05.20.00.1"),
+    // 30.11.2026: tic Medizintechnik SaneoTENS stimulator and its electrode cable had scored to
+    // 09.02.01.02 (electrode); the device goes to the Gerät position (the TensCare precedent),
+    // the cable to the Kabel position.
+    (&["saneotens", "tic medizintechnik"], &["cable"], "09.02.01.01.1"),
+    (&["cable for tens", "tic medizintechnik"], &[], "09.02.01.03.1"),
     // 27.11.2026: Allenspach "Clavicle Brace PRO Rucksackverband" scored to 23.21.01
     // Hand-Orthesen; MiGeL names it verbatim. "Air Knee Brace PED 40 cm / 0°" (a
     // fixed-angle knee immobiliser, a reading) scored to 23.04.01 (Massorthesen).
