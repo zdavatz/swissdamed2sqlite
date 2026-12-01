@@ -1034,6 +1034,19 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     // 30.11.2026 (filed between the runs): Stryker Endoscopy = arthroscopy blades, burs and
     // cannulas; "Arthroscopic Cannula FlowPort / TransPort" -> 03.07.09.12 Sicherheits-Port-Kanüle (7).
     "Stryker Endoscopy",
+    // 01.12.2026: Dreve Otoplastik = light-curing ear-mould materials, EMDN Y214580 hearing-aid
+    // accessories ("Otoplastik" -> 24.01.01.01 Augenprothese, 20); Dr. Langer Medical = intraoperative
+    // neuromonitoring ("AVALANCHE XT Mute Sensor" -> the 21.07.02 Sensoren magnet, 2); Richard Wolf =
+    // endoscopy and surgical instruments ("Sensor bronchoscope" -> 21.07.02, 2); OraMetrix = SureSmile
+    // orthodontic planning software (-> 23.21.01, 2); S & T AG = microsurgery instruments ("Silicone
+    // rubber finger mats", "Instrument cases" -> 23.20.01, 3); Lück = patient positioning cushions,
+    // EMDN V080302 ("Unterschenkel- / Unterarm-Manschette" -> 23.03.01 / 23.22.01, 2).
+    "Dreve Otoplastik GmbH",
+    "Dr. Langer Medical GmbH",
+    "Richard Wolf GmbH",
+    "OraMetrix",
+    "S & T AG",
+    "Lück GmbH & Co. KG",
     "Metrex Research LLC",
     "Metrex Research LLC dba Orascoptic",
     "Stryker Leibinger GmbH & Co. KG",
@@ -2397,6 +2410,28 @@ fn cell_str(row: &[calamine::Data], idx: usize) -> String {
         .to_string()
 }
 
+/// Column indices `(Positions-Nr., Bezeichnung, Limitation)` of a MiGeL sheet,
+/// found by header name (DE / FR / IT). The 01.01.2027 edition inserted two
+/// columns after `L` (`CP` and `H` / `SF` / `LE`), shifting Bezeichnung from
+/// J to L — fixed indices would read empty text and silently lose ~6,000
+/// matches. Falls back to the pre-2027 layout H / J / K per missing header.
+fn migel_columns(header: &[calamine::Data]) -> (usize, usize, usize) {
+    let find = |names: &[&str], default: usize| {
+        header
+            .iter()
+            .position(|c| {
+                let h = c.to_string().trim().to_lowercase();
+                names.iter().any(|n| h.starts_with(n))
+            })
+            .unwrap_or(default)
+    };
+    (
+        find(&["positions-nr", "no pos"], 7),
+        find(&["bezeichnung", "dénomination", "denomination", "denominazione"], 9),
+        find(&["limitation", "limitazione"], 10),
+    )
+}
+
 /// Parse all MiGeL items (rows with a Positions-Nr.) from the XLSX file.
 /// Keeps per-language keywords separate for scoring, and builds a combined
 /// keyword set for candidate finding.
@@ -2411,14 +2446,15 @@ pub fn parse_migel_items(path: &str) -> Result<Vec<MigelItem>, Box<dyn Error>> {
     let mut category_texts: Vec<String> = vec![String::new(); 7];
     let mut items: Vec<MigelItem> = Vec::new();
 
+    let (c_pos, c_bez, c_lim) = range_de.rows().next().map(migel_columns).unwrap_or((7, 9, 10));
     for (row_idx, row) in range_de.rows().enumerate() {
         if row_idx == 0 {
             continue; // skip header
         }
 
-        let pos_nr = cell_str(row, 7); // H = Positions-Nr.
-        let bezeichnung = cell_str(row, 9); // J = Bezeichnung
-        let limitation = cell_str(row, 10); // K = Limitation
+        let pos_nr = cell_str(row, c_pos); // H = Positions-Nr.
+        let bezeichnung = cell_str(row, c_bez); // J (≤ 2026) / L (2027) = Bezeichnung
+        let limitation = cell_str(row, c_lim); // K / M = Limitation
 
         if pos_nr.is_empty() {
             // Category header row — update hierarchy
@@ -2493,14 +2529,15 @@ pub fn parse_migel_items(path: &str) -> Result<Vec<MigelItem>, Box<dyn Error>> {
 
     for sheet_idx in 1..sheet_names.len().min(3) {
         let range = workbook.worksheet_range(&sheet_names[sheet_idx])?;
+        let (c_pos, c_bez, c_lim) = range.rows().next().map(migel_columns).unwrap_or((7, 9, 10));
         for (row_idx, row) in range.rows().enumerate() {
             if row_idx == 0 {
                 continue;
             }
-            let pos_nr = cell_str(row, 7);
+            let pos_nr = cell_str(row, c_pos);
             if let Some(&item_idx) = pos_map.get(&pos_nr) {
-                let bezeichnung = cell_str(row, 9);
-                let limitation = cell_str(row, 10);
+                let bezeichnung = cell_str(row, c_bez);
+                let limitation = cell_str(row, c_lim);
                 // Primary scoring keywords: first line only
                 let kw = extract_keywords(&bezeichnung);
                 // Secondary keywords: long keywords from additional lines
@@ -2953,6 +2990,15 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["verbandmull", "meditrade"],
     &["injektionspflaster", "meditrade"],
     &["ersatz klettverschluss", "allenspach"],
+    // 01.12.2026: Thysol "DermaPlast sensor patch" = adhesive over-patches for CGM sensors
+    // (-> the 21.07.02 Sensoren magnet, 12) — a fixation patch, not a sensor.
+    &["sensor patch"],
+    // 01.12.2026: TZMO Matopat compresses "mit durch Röntgenstrahlung erkennbarem Faden"
+    // = X-ray-detectable OR swabs (the Medline "dressings xrd" precedent of 09.10.).
+    &["roentgenstrahl", "kompresse"],
+    // 01.12.2026: Heinrich Caroli "HerniaCare" hernia trusses (Bruchbänder) had scored to
+    // 05.08.06 Ellenbogen-Kompressionsbandage; MiGeL has no hernia-truss position.
+    &["herniacare", "caroli"],
     // Diabetic (protective) socks are not a medical compression Pflichtleistung.
     // SIGVARIS's "DIABETIC COMPRESSION SOCKS" (14 rows) rode "compression" onto
     // 17.15.03 Arm-Kompressionsbandage (wrong region) and, once fenced there,
@@ -3496,7 +3542,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
         // "trionic" = Trionic Walker all-terrain rollator (09.10.2026).
         // "sunrise medical" = rollators with seat, EMDN Y120609 (23.10.2026).
         // "sara stedy" = Arjo standing / transfer aid (03.11.2026).
-        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy"],
+        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy", "shunkangda"],
         "22.02.04.00.1",
     ),
     // --- Jul 10 2026 (intra-day) ---
@@ -3926,6 +3972,23 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // the cable to the Kabel position.
     (&["saneotens", "tic medizintechnik"], &["cable"], "09.02.01.01.1"),
     (&["cable for tens", "tic medizintechnik"], &[], "09.02.01.03.1"),
+    // 01.12.2026: flawa iQ first-aid refill "Modul Pflaster" (elastic plaster strips) scored to
+    // 05.20.04 Tape elastisch -> Schnellverband (the Flawa / WUNDmed precedent).
+    (&["modul pflaster", "flawa iq"], &[], "35.01.10.10.1"),
+    // 01.12.2026: TZMO Matopat unsterile gauze / nonwoven compresses sat on the sterile
+    // 35.01.01.0x positions -> the unsterile block (the Meditrade precedent; size refinement
+    // picks the sibling).
+    (&["kompresse", "unsteril", "matopat"], &[], "35.01.01.20.1"),
+    // 01.12.2026, Heinrich Caroli (orthotics catalogue, ~3,500 rows): "Peroneus-Orthese" scored
+    // to 23.21.01 Hand-Orthesen -> 22.03.05 Fussheber-Orthese (verbatim, the Ottobock 28U90
+    // precedent); "TorsoPostOp … Elastische Stützbandage" scored to 17.30.01.01 Elastische Binden
+    // -> 05.11.10 Leib-/Rumpf-Bandage; "ManusPro SLING" wrist straps (EMDN wrist orthoses, 5 / 7 cm
+    // width) scored to 23.10.01 Rumpf-Orthesen -> 05.07.10 elastische Handgelenk-Bandage (a
+    // reading, the Bauerfeind wrist-strap precedent).
+    (&["peroneus-orthese", "caroli"], &[], "22.03.05.00.1"),
+    (&["peroneusorthese", "caroli"], &[], "22.03.05.00.1"), // Fusshebeschiene nach Eichler, Heidelberger Winkel
+    (&["torsopostop", "caroli"], &[], "05.11.10.00.1"),
+    (&["manuspro sling", "caroli"], &[], "05.07.10.00.1"),
     // 27.11.2026: Allenspach "Clavicle Brace PRO Rucksackverband" scored to 23.21.01
     // Hand-Orthesen; MiGeL names it verbatim. "Air Knee Brace PED 40 cm / 0°" (a
     // fixed-angle knee immobiliser, a reading) scored to 23.04.01 (Massorthesen).

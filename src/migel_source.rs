@@ -190,18 +190,29 @@ pub fn xlsx_links(html: &str) -> Vec<String> {
     out
 }
 
-/// The newest edition among `links`: max parsed date, document order breaks ties;
-/// the first link if no date parses.
-pub fn pick_latest(links: &[String]) -> Option<(String, Option<u32>)> {
+/// The edition in force on `today` (`YYYYMMDD`): the max parsed date that is
+/// not after `today`, document order breaks ties; the first link if no date
+/// parses. Editions dated in the future are skipped — the BAG pre-publishes
+/// the next edition ("Vorpublikation", e.g. the 01.01.2027 list on
+/// 01.12.2026) with renumbered positions, and matching against it before it
+/// takes effect moved ~6,000 rows on 01.12.2026. Only if every dated link is
+/// in the future is the earliest of them taken.
+pub fn pick_latest(links: &[String], today: u32) -> Option<(String, Option<u32>)> {
     let mut best: Option<(usize, u32)> = None;
+    let mut earliest_future: Option<(usize, u32)> = None;
     for (idx, url) in links.iter().enumerate() {
         let name = url.rsplit('/').next().unwrap_or(url);
         if let Some(d) = edition_date(name) {
-            if best.map_or(true, |(_, bd)| d > bd) {
+            if d > today {
+                if earliest_future.map_or(true, |(_, bd)| d < bd) {
+                    earliest_future = Some((idx, d));
+                }
+            } else if best.map_or(true, |(_, bd)| d > bd) {
                 best = Some((idx, d));
             }
         }
     }
+    let best = best.or(earliest_future);
     match best {
         Some((idx, d)) => Some((links[idx].clone(), Some(d))),
         None => links.first().map(|u| (u.clone(), None)),
@@ -228,10 +239,20 @@ pub fn download_latest(dest: &Path, log: &dyn Fn(&str)) -> Result<MigelSource, B
     match get(&client, BAG_MIGEL_PAGE).map(|b| String::from_utf8_lossy(&b).into_owned()) {
         Ok(html) => {
             let links = xlsx_links(&html);
-            match pick_latest(&links) {
+            let today: u32 = chrono::Local::now().format("%Y%m%d").to_string().parse().unwrap_or(u32::MAX);
+            let newest = links
+                .iter()
+                .filter_map(|u| edition_date(u.rsplit('/').next().unwrap_or(u)))
+                .max();
+            match pick_latest(&links, today) {
                 Some((url, date)) => {
                     let ed = date.map(format_key).unwrap_or_else(|| "unknown".into());
-                    log(&format!("MiGeL: BAG page lists {} XLSX files, newest edition per {}", links.len(), ed));
+                    log(&format!("MiGeL: BAG page lists {} XLSX files, edition in force per {}", links.len(), ed));
+                    if let (Some(n), Some(d)) = (newest, date) {
+                        if n > d {
+                            log(&format!("MiGeL: edition per {} is pre-published, not used before it takes effect", format_key(n)));
+                        }
+                    }
                     candidates.push((url, ed, "bag-page"));
                 }
                 None => log("MiGeL: no XLSX link found on the BAG page"),
@@ -295,10 +316,28 @@ mod tests {
         .iter()
         .map(|s| s.to_string())
         .collect();
-        let (url, d) = pick_latest(&links).unwrap();
+        let (url, d) = pick_latest(&links, 20261201).unwrap();
         assert!(url.starts_with("https://x/c/"));
         assert_eq!(d, Some(20260701));
         assert_eq!(format_key(20260701), "01.07.2026");
+    }
+
+    #[test]
+    fn skips_pre_published_edition_until_it_takes_effect() {
+        let links: Vec<String> = [
+            "https://x/v/Vorpublikation_Mittel-%20und%20Gegenst%C3%A4ndeliste%20per%201.%20Januar%202027%20(in%20Excel-Format).xlsx",
+            "https://x/c/Mittel-%20und%20Gegenst%C3%A4ndeliste%20per%201.%20Juli%202026%20(in%20Excel-Format).xlsx",
+        ]
+        .iter()
+        .map(|s| s.to_string())
+        .collect();
+        assert_eq!(pick_latest(&links, 20261201).unwrap().1, Some(20260701));
+        assert_eq!(pick_latest(&links, 20261231).unwrap().1, Some(20260701));
+        let (url, d) = pick_latest(&links, 20270101).unwrap();
+        assert!(url.starts_with("https://x/v/"));
+        assert_eq!(d, Some(20270101));
+        // only future editions listed: take the earliest of them
+        assert_eq!(pick_latest(&links[..1], 20261201).unwrap().1, Some(20270101));
     }
 
     #[test]
