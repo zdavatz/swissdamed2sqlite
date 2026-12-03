@@ -1047,6 +1047,29 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "OraMetrix",
     "S & T AG",
     "Lück GmbH & Co. KG",
+    // 03.12.2026: Dräger = anaesthesia / ICU catalogue (Zeus / Primus pressure reducers -> 14.10.42,
+    // rail flowmeters -> 21.01.10 Peak-Flow-Meter, AGS transfer hoses -> 03.07.09.20, IV holders,
+    // VentStar circuits; ~200 rows over 3 registrants); Mindray Scientific = infusion / syringe
+    // pumps (-> 99.30.06.02, the Mindray Bio-Medical sister); Biomet Trauma / Sports Medicine =
+    // headless compression screws, ankle-fusion nails, elbow plates (-> 17.15.03 / 23.02.01 / 23.23.01);
+    // Miethke = hydrocephalus shunt valves "proGAV / M.blue lumbar" (-> 22.15.01); Pulpdent = dental
+    // "Cervical Restorative" resin (-> 22.12.01); SYNIMED = "Metallic Test Hip Spacer" (-> 23.10.01);
+    // Scanlan = cardiac-surgery heart immobilizers, EMDN L0314 (-> 22.07.03); Yukon = Arisure
+    // closed-system vial adapters for hazardous-drug compounding (-> 03.07.15.01).
+    "Drägerwerk AG & Co. KGaA",
+    "Draeger Medical Systems, Inc.",
+    "Shanghai Dräger Medical Instrument Co., Ltd.",
+    "Shenzhen Mindray Scientific Co., Ltd.",
+    "Biomet Trauma",
+    "Biomet Sports Medicine",
+    "Biomet Sports Medicine ",
+    "Christoph Miethke GmbH & Co. KG",
+    "Pulpdent Corporation",
+    "SYNIMED (Synergie Ingénierie Médicale) S.A.R.L",
+    "Scanlan International Inc.",
+    "Yukon Medical, LLC",
+    // Maillefer = dental endodontic instruments ("FINGER SPREADER" root-canal spreaders -> 23.20.01).
+    "MAILLEFER INSTRUMENTS HOLDING Sàrl",
     "Metrex Research LLC",
     "Metrex Research LLC dba Orascoptic",
     "Stryker Leibinger GmbH & Co. KG",
@@ -2999,6 +3022,22 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // 01.12.2026: Heinrich Caroli "HerniaCare" hernia trusses (Bruchbänder) had scored to
     // 05.08.06 Ellenbogen-Kompressionsbandage; MiGeL has no hernia-truss position.
     &["herniacare", "caroli"],
+    // 03.12.2026: Perpedes insoles (Einlagen, EMDN Y061203) scored to 22.01.01 Hallux-Valgus-
+    // Korrekturorthese / 05.20.04 -- MiGeL has no insole position. Dr. Paul Koch splinting material
+    // (Cramer ladder splints, padded aluminium bars) and foam leg-elevation cushions (EMDN V080302)
+    // scored to 99.01.01.0x Arm-Lagerungsschiene (the NOBASPLINT precedent). Cascade Designs "Icon
+    // Back" wheelchair back systems and JUNIOR back cushions (EMDN medical-chair accessories) rode
+    // the back-support pin to 05.14.01.
+    &["einlage", "perpedes"],
+    &["cramer", "paul koch"],
+    &["aluminium-stab", "paul koch"],
+    &["alu-schiene", "paul koch"],
+    &["hochlagerungsschiene", "paul koch"],
+    &["back support", "cascade designs"],
+    // 03.12.2026: Thysol "CureTape Beauty" (cosmetic facial tape) and "CureTape Sensorpatch"
+    // (CGM over-patches, the 01.12. "sensor patch" decision in its one-word spelling).
+    &["curetape beauty"],
+    &["sensorpatch"],
     // Diabetic (protective) socks are not a medical compression Pflichtleistung.
     // SIGVARIS's "DIABETIC COMPRESSION SOCKS" (14 rows) rode "compression" onto
     // 17.15.03 Arm-Kompressionsbandage (wrong region) and, once fenced there,
@@ -3275,7 +3314,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // not lenses (11.09.2026).
     // "care solution" / "lens case": Bausch & Lomb ReNu / Biotrue lens-care
     // solutions are not lenses (29.09.2026).
-    (&["contact lens"], &["diagnostic", "gonio", "insertion", "removal", "care solution", "lens case", "hydrating drops"], "25.01.01.00.1"),
+    (&["contact lens"], &["diagnostic", "gonio", "insertion", "removal", "care solution", "lens case", "hydrating drops", "peroxide"], "25.01.01.00.1"),
     (&["kontaktlinse"], &["diagnostik", "gonio", "insertion", "removal", "pflegemittel", "pflegemitel", "linsenbehaelter", "linsenlosung", "linsenloesung"], "25.01.01.00.1"),
     // Moretti "Scarpe ortopediche 4USOFT" — orthopaedic therapy shoes, same
     // treatment as Künzli rehab shoes → 26.01.04.01 Spezialschuhe für Orthesen,
@@ -3331,7 +3370,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // 19.09.2026: the pin also lifted 101 previously unmatched genuine rows
     // (PRIM Fajas 70, Orthobroker 22, Mediroyal SRX 9); "rib belt" / "splint"
     // added so Orthobroker rib belts and SpineBoard splint inserts stay out.
-    (&["back support"], &["abdominal", "cervical", "lumbo sacral", "orthosis", "rib belt", "splint", "armrest", "wheelchair"], "05.14.01.00.1"),
+    (&["back support"], &["abdominal", "cervical", "lumbo sacral", "orthosis", "rib belt", "splint", "armrest", "wheelchair", "cascade designs"], "05.14.01.00.1"),
     // Respironics home ventilators → 14.12.02 Heimbeatmungsgerät, Miete.
     // The Bezeichnung compound "Heimbeatmungsgerät" is unreachable via the
     // ventilator→beatmungsgeraet enrichment. MUST come before the PAP rules:
@@ -3542,7 +3581,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
         // "trionic" = Trionic Walker all-terrain rollator (09.10.2026).
         // "sunrise medical" = rollators with seat, EMDN Y120609 (23.10.2026).
         // "sara stedy" = Arjo standing / transfer aid (03.11.2026).
-        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy", "shunkangda"],
+        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy", "shunkangda", "sitzstock"],
         "22.02.04.00.1",
     ),
     // --- Jul 10 2026 (intra-day) ---
@@ -3989,6 +4028,21 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["peroneusorthese", "caroli"], &[], "22.03.05.00.1"), // Fusshebeschiene nach Eichler, Heidelberger Winkel
     (&["torsopostop", "caroli"], &[], "05.11.10.00.1"),
     (&["manuspro sling", "caroli"], &[], "05.07.10.00.1"),
+    // 03.12.2026: Medical Specialties ASO W/STAYS / EVO lace-up ankle braces (EMDN passive AFO)
+    // scored to 23.02.01 (Massorthesen) -> 22.02.02 (the PRIM "w/ stays" precedent, a reading);
+    // arthroven "Arthrosan ORIGINAL Fussheberorthese" 23.21.01 -> 22.03.05 (verbatim); Perpedes
+    // "CFO-Calcaneusfrakturorthese, komplett montiert" 23.21.01 -> 22.03.03 Fuss-Orthese zur
+    // Immobilisierung (a reading); Dr. Paul Koch Stack- / Frosch-finger splints and Fingerhülsen
+    // had scored to 99.01.01.01 Arm-Lagerungsschiene -> 22.06.03 / 22.06.01 (the Orthobroker Stack
+    // and Mediroyal finger precedents); Thysol CureTape pre-cut kinesiology tapes sat on orthosis
+    // codes -> 05.20.04 Tape elastisch.
+    (&["foot and ankle braces", "medical specialties"], &[], "22.02.02.00.1"),
+    (&["arthrosan", "arthroven"], &[], "22.03.05.00.1"),
+    (&["calcaneusfrakturorthese", "perpedes"], &[], "22.03.03.00.1"),
+    (&["stack", "paul koch"], &[], "22.06.03.00.1"),
+    (&["froschfingerschiene", "paul koch"], &[], "22.06.03.00.1"),
+    (&["fingerhuelse", "paul koch"], &[], "22.06.01.00.1"),
+    (&["curetape", "thysol"], &["beauty", "sensorpatch", "sensor patch"], "05.20.04.00.1"), // facial "Beauty" tape and CGM over-patches are not therapy tape
     // 27.11.2026: Allenspach "Clavicle Brace PRO Rucksackverband" scored to 23.21.01
     // Hand-Orthesen; MiGeL names it verbatim. "Air Knee Brace PED 40 cm / 0°" (a
     // fixed-angle knee immobiliser, a reading) scored to 23.04.01 (Massorthesen).
