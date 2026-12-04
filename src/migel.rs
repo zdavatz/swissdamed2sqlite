@@ -1070,6 +1070,31 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "Yukon Medical, LLC",
     // Maillefer = dental endodontic instruments ("FINGER SPREADER" root-canal spreaders -> 23.20.01).
     "MAILLEFER INSTRUMENTS HOLDING Sàrl",
+    // 04.12.2026: Biedermann Motech = cervical spine implants (1,059 -> 22.12.01); CQ Medical =
+    // radiotherapy positioning / AirDrive patient transfer (-> 03.07.09.20, the twentieth
+    // *transfer* homonym); Kuraray Noritake, Dentsply Implants, Ivoclar Vivadent = dental
+    // (porcelain "Cervical" stains, "Sulcus Former", "Stabilization Abutment", "Transfer Bow");
+    // One Lambda = IVDR HLA sequencing kits ("…Sequencing System" + company "One Lambda" spells
+    // the `system one` CPAP pin); Shenzhen Comen = infusion pumps (-> 99.30.06.02); Fehling,
+    // USTOMED = surgical / dental instruments; Hill-Rom S.A.S. = hospital beds and OR cushions;
+    // PROGETTI = defibrillator pads (-> 09.03.01); BTL = robotic rehab "Ankle module".
+    "Biedermann Motech GmbH & Co. KG",
+    "CQ Medical",
+    "Kuraray Noritake  Dental Inc. Miyoshi",
+    "Dentsply Implants Manufacturing GmbH",
+    "Ivoclar Vivadent AG",
+    "One Lambda, Inc.",
+    "Shenzhen Comen Medical Instruments Co.,LTD.",
+    "Fehling Instruments GmbH",
+    "USTOMED INSTRUMENTE Ulrich Storz GmbH & Co. KG",
+    "Hill-Rom S.A.S.",
+    "PROGETTI S.r.l.",
+    "BTL Industries Limited",
+    // 04.12.2026 (verify run): Sagami Rubber = contraceptive condoms (-> 15.16.01 Urinal-Kondome,
+    // the RFSU precedent); NRT-Nordisk Røntgen Teknik = X-ray table accessories ("Comfort
+    // Transfer" mattress -> 03.07.09.20, "Shoulder Support" -> 23.25.01).
+    "Sagami Rubber Industries Co., Ltd.",
+    "NRT-Nordisk Røntgen Teknik A/S",
     "Metrex Research LLC",
     "Metrex Research LLC dba Orascoptic",
     "Stryker Leibinger GmbH & Co. KG",
@@ -3038,6 +3063,11 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // (CGM over-patches, the 01.12. "sensor patch" decision in its one-word spelling).
     &["curetape beauty"],
     &["sensorpatch"],
+    // 04.12.2026: Chrisofix "Infusionsschiene" (IV arm board -> 99.30.06.02); Homed AG accessory
+    // parts (replacement cushions, Gilet add-on pads) carry no position of their own.
+    &["infusionsschiene"],
+    &["armsling replacement", "homed ag"],
+    &["gilet addition", "homed ag"],
     // Diabetic (protective) socks are not a medical compression Pflichtleistung.
     // SIGVARIS's "DIABETIC COMPRESSION SOCKS" (14 rows) rode "compression" onto
     // 17.15.03 Arm-Kompressionsbandage (wrong region) and, once fenced there,
@@ -4048,6 +4078,81 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // fixed-angle knee immobiliser, a reading) scored to 23.04.01 (Massorthesen).
     (&["clavicle brace", "allenspach"], &[], "22.09.05.00.1"),
     (&["air knee brace", "allenspach"], &[], "22.04.03.00.1"),
+    // 04.12.2026: wrong codes in the day's filings (readings, the ch. 22 audit policy).
+    // Medical Specialties "Wrist Lacer" 23.21.01 -> 22.07.01 (the Breg Wrist Lacer precedent);
+    // Chrisofix "Daumenmetacarpal orthese" 23.21.01 -> 22.07.01 (the Rhizo Pro precedent);
+    // Curan hydrogel-coated intermittent catheters sat on 35.05.09.01 Hydrogel (a wound
+    // dressing) -> 15.10.05 einsatzbereiter Einmalkatheter / closed system with bag 15.10.06;
+    // DermaPlast Aqua finger 23.20.01 -> 35.01.10.10 (the finger-plaster precedent);
+    // MIXED.Industries bandage wraps on ch. 23 -> ch. 05 elastic bandages, its elbow crutch
+    // 23.23.01 -> 10.01.01; Wernli Lundatex cohesive compression bandage / system 17.15.03
+    // (made-to-measure arm) -> 17.30.01.32 / .30; TZMO Matofix kohäsive Bandage 17.30.01.03
+    // (compression) -> 35.01.07.20 kohäsiv (the Kalff precedent); Fuhrmann unsterile compresses
+    // sat on the sterile block and sterile slit compresses on the unsterile one (the Meditrade
+    // precedent; size refinement picks the sibling); Medela Symphony (hospital-grade electric
+    // rental pump) 01.01.01 handbetrieben -> 01.01.03.00.2 Miete.
+    (&["wrist lacer", "medical specialties"], &[], "22.07.01.00.1"),
+    (&["daumenmetacarpal orthese", "chrisofix"], &[], "22.07.01.00.1"),
+    (&["hydrogel coated", "curan", "closed system"], &[], "15.10.06.00.1"),
+    (&["hydrogel coated", "curan"], &[], "15.10.05.00.1"),
+    (&["aqua finger", "paul hartmann"], &[], "35.01.10.10.1"),
+    (&["bandage wrap ankle", "mixed.industries"], &[], "05.02.10.00.1"),
+    (&["bandage wrap knee", "mixed.industries"], &[], "05.04.10.00.1"),
+    (&["bandage wrap elbow", "mixed.industries"], &[], "05.08.05.00.1"),
+    (&["elbow crutch", "mixed.industries"], &[], "10.01.01.00.1"),
+    (&["lundatex compression system", "wernli"], &[], "17.30.01.30.1"),
+    (&["lundatex compression bandage cohesive", "wernli"], &[], "17.30.01.32.1"),
+    (&["matofix", "kohaesive", "tzmo"], &[], "35.01.07.20.1"),
+    (&["kompresse", "unsteril", "fuhrmann"], &[], "35.01.01.20.1"),
+    (&["schlitzkompresse", "eo steril", "fuhrmann"], &[], "35.01.01.01.1"),
+    (&["symphony breast pump", "medela"], &[], "01.01.03.00.2"),
+    // 04.12.2026, Homed AG (HOMED / OMNIMED / TALE serial orthoses and bandages, ~440 rows)
+    // scored to the ch. 23 Massorthesen codes. Readings from the product names, the ch. 22
+    // audit policy, specific families before generic ones: Gilchrist / Gilet / Omo Davos /
+    // Omo Deluxe -> 22.09.01, Clavicula -> 22.09.05, arm slings / arm strap / Mitella ->
+    // 05.10.01 (the corpus convention for slings); abdominal supports -> 05.11.10, lumbar
+    // bandage -> 05.14.01 (with pad 05.14.02), rib belt -> 05.13.02, hip bandage -> 05.06.02;
+    // night splint -> 22.03.01, Omnishoe -> 26.01.04.02, ankle bandages -> 05.02.10 / crossed
+    // panels 05.02.13; knee splints 0° / 15° and Post-OP Genu Fixation -> 22.04.03, knee
+    // bandages -> 05.04.10, patella bandage -> 05.04.12; Intrinsic(-plus) splints -> 22.07.03,
+    // Manu / RhizoFix / wrist bandage with splint -> 22.07.01, thumb support -> 05.07.01, wrist
+    // cuff with thumb inclusion -> 05.07.11, other wrist bandages -> 05.07.10; Post-OP Epi ->
+    // 22.08.03, tennis-elbow strap -> 22.08.06, epicondylitis bandage -> 05.08.07. Neck collars
+    // (22.12.01) and ThoraFix (22.13.02) already score right.
+    (&["gilchrist", "homed ag"], &[], "22.09.01.00.1"),
+    (&["gilet", "homed ag"], &["addition"], "22.09.01.00.1"),
+    (&["omo davos", "homed ag"], &[], "22.09.01.00.1"),
+    (&["omo deluxe", "homed ag"], &[], "22.09.01.00.1"),
+    (&["clavicula", "homed ag"], &[], "22.09.05.00.1"),
+    (&["armsling", "homed ag"], &["replacement"], "05.10.01.00.1"),
+    (&["arm strap", "homed ag"], &[], "05.10.01.00.1"),
+    (&["mitella", "homed ag"], &[], "05.10.01.00.1"),
+    (&["abdominal", "homed ag"], &[], "05.11.10.00.1"),
+    (&["lumbosacral support with pad", "homed ag"], &[], "05.14.02.00.1"),
+    (&["lumbofix", "homed ag"], &[], "05.14.01.00.1"),
+    (&["protect back brace", "homed ag"], &[], "05.14.01.00.1"),
+    (&["rib- belt", "homed ag"], &[], "05.13.02.00.1"),
+    (&["hip bandage", "homed ag"], &[], "05.06.02.00.1"),
+    (&["night splint", "homed ag"], &[], "22.03.01.00.1"),
+    (&["omnishoe", "homed ag"], &[], "26.01.04.02.1"),
+    (&["crossed panels", "homed ag"], &[], "05.02.13.00.1"),
+    (&["protect ankle brace", "homed ag"], &[], "05.02.10.00.1"),
+    (&["post-op genu", "homed ag"], &[], "22.04.03.00.1"),
+    (&["knee support open", "homed ag"], &[], "05.04.10.00.1"),
+    (&["knee splint", "homed ag"], &[], "22.04.03.00.1"),
+    (&["patella bandage", "homed ag"], &[], "05.04.12.00.1"),
+    (&["knee support closed", "homed ag"], &[], "05.04.10.00.1"),
+    (&["knee bandage", "homed ag"], &[], "05.04.10.00.1"),
+    (&["intrinsic", "homed ag"], &[], "22.07.03.00.1"),
+    (&["ortho manu", "homed ag"], &[], "22.07.01.00.1"),
+    (&["rhizofix", "homed ag"], &[], "22.07.01.00.1"),
+    (&["wrist bandage with splint", "homed ag"], &[], "22.07.01.00.1"),
+    (&["thumb support", "homed ag"], &[], "05.07.01.00.1"),
+    (&["wrist cuff with thumb", "homed ag"], &[], "05.07.11.00.1"),
+    (&["wrist", "homed ag"], &["with splint", "armsling", "intrinsic"], "05.07.10.00.1"),
+    (&["post-op epi", "homed ag"], &[], "22.08.03.00.1"),
+    (&["tennis elbow bandage", "homed ag"], &[], "22.08.06.00.1"),
+    (&["epicondylitis bandage", "homed ag"], &[], "05.08.07.00.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
