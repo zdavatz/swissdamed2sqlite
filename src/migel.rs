@@ -1095,6 +1095,21 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     // Transfer" mattress -> 03.07.09.20, "Shoulder Support" -> 23.25.01).
     "Sagami Rubber Industries Co., Ltd.",
     "NRT-Nordisk Røntgen Teknik A/S",
+    // 08.12.2026: ORTHO MEDICOR (FastExtract screw-extraction instruments -> 23.21.01 / 10.01.01),
+    // icotec (cervical / lumbar cages and plates -> 22.12.01 / 22.15.01), T&L Jiaxing (casting
+    // tapes and splint material -> 23.20.01), TERUMO Hangzhou (blood administration sets ->
+    // 99.30.06.02), medifa (operating tables), Changzhou Sifary (intraoral X-ray sensors ->
+    // 21.07.02), FHI and VIMS (reusable surgical / arthroscopy instruments), Dentaurum
+    // (orthodontic instruments and appliances).
+    "ORTHO MEDICOR AG",
+    "icotec ag",
+    "T&L(JIAXING)CO.,LTD.",
+    "TERUMO Medical Products(Hangzhou) Co.,Ltd.,",
+    "medifa GmbH",
+    "Changzhou Sifary Medical Technology Co., Ltd",
+    "Fournitures Hospitalieres Industrie",
+    "Vidéo Interventionnelle Médicale Scientifique SA (VIMS)",
+    "Dentaurum GmbH & Co. KG",
     "Metrex Research LLC",
     "Metrex Research LLC dba Orascoptic",
     "Stryker Leibinger GmbH & Co. KG",
@@ -3068,6 +3083,21 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["infusionsschiene"],
     &["armsling replacement", "homed ag"],
     &["gilet addition", "homed ag"],
+    // 08.12.2026: Gima aneroid-sphygmomanometer cuffs (-> 30.02.01 Kiefermobilisator), Linde
+    // liquid medical nitrogen (-> 14.10.50 Sauerstoff-Flüssiggas), Mangar transfer slide
+    // (-> 03.07.09.20), Allmed non-sterile dressings (-> 35.07.01.10 Honig), X-ray-detectable
+    // and unsterile absorbent Fuhrmann compresses and unsterile Fink & Walter wound / injection
+    // plasters (no unsterile position; the Meditrade / Medline XRD precedents).
+    &["sfigmo"],
+    &["stickstoff"],
+    &["transfer slide"],
+    &["non-sterile", "allmed"],
+    &["mit roentgenkontrast", "fuhrmann"],
+    &["intestinalbeutel", "fuhrmann"],
+    &["rollrandkompresse", "fuhrmann"],
+    &["saugkompresse", "unsteril", "fuhrmann"],
+    &["wundpflaster", "fink & walter"],
+    &["injektionspflaster", "fink & walter"],
     // Diabetic (protective) socks are not a medical compression Pflichtleistung.
     // SIGVARIS's "DIABETIC COMPRESSION SOCKS" (14 rows) rode "compression" onto
     // 17.15.03 Arm-Kompressionsbandage (wrong region) and, once fenced there,
@@ -4103,7 +4133,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["lundatex compression system", "wernli"], &[], "17.30.01.30.1"),
     (&["lundatex compression bandage cohesive", "wernli"], &[], "17.30.01.32.1"),
     (&["matofix", "kohaesive", "tzmo"], &[], "35.01.07.20.1"),
-    (&["kompresse", "unsteril", "fuhrmann"], &[], "35.01.01.20.1"),
+    (&["kompresse", "unsteril", "fuhrmann"], &["mit roentgenkontrast", "intestinalbeutel", "rollrandkompresse", "saugkompresse"], "35.01.01.20.1"),
     (&["schlitzkompresse", "eo steril", "fuhrmann"], &[], "35.01.01.01.1"),
     (&["symphony breast pump", "medela"], &[], "01.01.03.00.2"),
     // 04.12.2026, Homed AG (HOMED / OMNIMED / TALE serial orthoses and bandages, ~440 rows)
@@ -4153,6 +4183,36 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["post-op epi", "homed ag"], &[], "22.08.03.00.1"),
     (&["tennis elbow bandage", "homed ag"], &[], "22.08.06.00.1"),
     (&["epicondylitis bandage", "homed ag"], &[], "05.08.07.00.1"),
+    // 08.12.2026 (readings, the ch. 22 audit policy): Chrisofix mouldable serial hand / finger /
+    // elbow orthoses off the ch. 23 Massorthesen codes; Ottobock DTO dynamic trial orthosis
+    // (a KAFO trial component, stays in ch. 23) off 23.21.01 Hand; CareMax knee bandage;
+    // OneMed sterile adhesive non-woven dressings off Superabsorber; sterile Fuhrmann
+    // Saugkompressen -> Absorptionsverbände; Fink & Walter fixation / short-stretch / ideal /
+    // cohesive bandages and unsterile compresses (the Meditrade precedent).
+    (&["fingerendgelenkorthese", "chrisofix"], &[], "22.06.03.00.1"),
+    (&["fingerorthese", "chrisofix"], &[], "22.06.01.00.1"),
+    (&["ruheorthese", "chrisofix"], &[], "22.07.03.00.1"),
+    (&["notfall", "chrisofix"], &[], "22.07.03.00.1"),
+    (&["ellenbogen- und handgelenkorthese", "chrisofix"], &[], "22.08.03.00.1"),
+    (&["paresen", "chrisofix"], &[], "22.07.01.00.1"),
+    (&["skidaumen", "chrisofix"], &[], "22.07.01.00.1"),
+    (&["mittelhandknochen", "chrisofix"], &[], "22.07.01.00.1"),
+    (&["karpaltunnelsyndrom", "chrisofix"], &[], "22.07.01.00.1"),
+    (&["daumen-sattelgelenk", "chrisofix"], &[], "22.07.01.00.1"),
+    (&["ulnare handgelenk", "chrisofix"], &[], "22.07.01.00.1"),
+    (&["volare handgelenk", "chrisofix"], &[], "22.07.01.00.1"),
+    (&["arbeitsorthese", "chrisofix"], &[], "22.07.01.00.1"),
+    (&["dynamic trial orthosis", "ottobock"], &[], "23.04.01.00.1"),
+    (&["dynamic trial orthosis", "otto bock"], &[], "23.04.01.00.1"),
+    (&["knee bandage", "caremax"], &[], "05.04.10.00.1"),
+    (&["adhesive surgical nonwoven", "onemed"], &[], "35.01.10.10.1"),
+    (&["saugkompresse", "steril", "fuhrmann"], &["unsteril"], "35.01.04.01.1"),
+    (&["fixiervlies", "fink & walter"], &[], "35.01.09.30.1"),
+    (&["kurzzugbinde", "fink & walter"], &[], "17.30.01.01.1"),
+    (&["universalbinde", "fink & walter"], &[], "35.01.07.01.1"),
+    (&["idealbinde", "fink & walter"], &[], "35.01.07.01.1"),
+    (&["kohaesive", "fixierbinde", "fink & walter"], &[], "35.01.07.20.1"),
+    (&["vlieskompresse", "unsteril", "fink & walter"], &[], "35.01.01.20.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
