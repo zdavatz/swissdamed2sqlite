@@ -451,3 +451,121 @@ pub fn publish_image(png_path: &Path, migel_db: &Path) -> Result<String, Box<dyn
     eprintln!("[linkedin] Published: {}", post_url);
     Ok(post_url)
 }
+
+/// Publish a PDF as a LinkedIn document post (carousel) with the given text.
+///
+/// Uses the Documents API: `initializeUpload` → PUT bytes → `POST /rest/posts`
+/// with `content.media.id = urn:li:document:…`. `title` is the document title
+/// shown on the carousel; `text` is the post commentary (little-text escaped).
+pub fn publish_document(pdf_path: &Path, title: &str, text: &str) -> Result<String, Box<dyn Error>> {
+    let (creds_path, creds) = load_credentials()?;
+    eprintln!("[linkedin] Using credentials: {}", creds_path.display());
+    let (token_path, token) = load_token()?;
+    if token.person_id.is_empty() {
+        return Err("linkedin_token.json has empty person_id (run li_push --auth)".into());
+    }
+    let client = reqwest::blocking::Client::builder()
+        .timeout(std::time::Duration::from_secs(300))
+        .build()?;
+    let token = refresh_token(&client, &creds, &token, &token_path);
+    let owner = format!("urn:li:person:{}", token.person_id);
+    let auth = format!("Bearer {}", token.access_token);
+    let bytes = fs::read(pdf_path)?;
+    eprintln!(
+        "[linkedin] Uploading {} ({:.1} KB)",
+        pdf_path.display(),
+        bytes.len() as f64 / 1024.0
+    );
+
+    let init_resp = client
+        .post("https://api.linkedin.com/rest/documents?action=initializeUpload")
+        .header("Authorization", &auth)
+        .header("Content-Type", "application/json")
+        .header("LinkedIn-Version", LINKEDIN_VERSION)
+        .header("X-Restli-Protocol-Version", "2.0.0")
+        .json(&serde_json::json!({ "initializeUploadRequest": { "owner": owner } }))
+        .send()?;
+    let status = init_resp.status();
+    let body = init_resp.text()?;
+    if !status.is_success() {
+        return Err(format!("document initializeUpload failed ({}): {}", status, body).into());
+    }
+    let init: serde_json::Value = serde_json::from_str(&body)?;
+    let doc_urn = init["value"]["document"]
+        .as_str()
+        .ok_or_else(|| format!("no document URN in response: {}", body))?
+        .to_string();
+    let upload_url = init["value"]["uploadUrl"]
+        .as_str()
+        .ok_or_else(|| format!("no uploadUrl in response: {}", body))?
+        .to_string();
+    eprintln!("[linkedin] Document URN: {}", doc_urn);
+
+    let put_resp = client
+        .put(&upload_url)
+        .header("Authorization", &auth)
+        .header("Content-Type", "application/octet-stream")
+        .body(bytes)
+        .send()?;
+    if !put_resp.status().is_success() {
+        let s = put_resp.status();
+        return Err(format!("document PUT failed ({}): {}", s, put_resp.text().unwrap_or_default()).into());
+    }
+    eprintln!("[linkedin] Document bytes uploaded");
+
+    // The document is processed asynchronously; wait until AVAILABLE.
+    let doc_url = format!("https://api.linkedin.com/rest/documents/{}", percent_encode(&doc_urn));
+    for _ in 0..30 {
+        let r = client
+            .get(&doc_url)
+            .header("Authorization", &auth)
+            .header("LinkedIn-Version", LINKEDIN_VERSION)
+            .header("X-Restli-Protocol-Version", "2.0.0")
+            .send()?;
+        let v: serde_json::Value = r.json().unwrap_or_default();
+        let st = v["status"].as_str().unwrap_or("");
+        if st == "AVAILABLE" {
+            break;
+        }
+        if st == "PROCESSING_FAILED" {
+            return Err(format!("document processing failed: {}", v).into());
+        }
+        std::thread::sleep(std::time::Duration::from_secs(2));
+    }
+
+    let post_body = serde_json::json!({
+        "author": owner,
+        "commentary": escape_little_text(text),
+        "visibility": "PUBLIC",
+        "distribution": {
+            "feedDistribution": "MAIN_FEED",
+            "targetEntities": [],
+            "thirdPartyDistributionChannels": []
+        },
+        "content": { "media": { "title": title, "id": doc_urn } },
+        "lifecycleState": "PUBLISHED",
+        "isReshareDisabledByAuthor": false
+    });
+    let post_resp = client
+        .post("https://api.linkedin.com/rest/posts")
+        .header("Authorization", &auth)
+        .header("Content-Type", "application/json")
+        .header("LinkedIn-Version", LINKEDIN_VERSION)
+        .header("X-Restli-Protocol-Version", "2.0.0")
+        .json(&post_body)
+        .send()?;
+    let post_status = post_resp.status();
+    let headers = post_resp.headers().clone();
+    let post_text = post_resp.text().unwrap_or_default();
+    if !post_status.is_success() {
+        return Err(format!("create post failed ({}): {}", post_status, post_text).into());
+    }
+    let post_id = headers
+        .get("x-restli-id")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("(unknown)")
+        .to_string();
+    let url = format!("https://www.linkedin.com/feed/update/{}/", post_id);
+    eprintln!("[linkedin] Published: {}", url);
+    Ok(url)
+}

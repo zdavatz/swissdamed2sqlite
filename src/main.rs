@@ -234,6 +234,19 @@ pub struct Args {
     #[arg(long, value_name = "URN_OR_URL")]
     pub linkedin_delete: Option<String>,
 
+    /// Publish a PDF to LinkedIn as a document post. Needs --linkedin-text
+    /// (file with the post text) and optionally --linkedin-title. Standalone.
+    #[arg(long, value_name = "PDF")]
+    pub linkedin_pdf: Option<PathBuf>,
+
+    /// Text file holding the commentary for --linkedin-pdf
+    #[arg(long, value_name = "TXT")]
+    pub linkedin_text: Option<PathBuf>,
+
+    /// Document title for --linkedin-pdf (default: PDF file stem)
+    #[arg(long)]
+    pub linkedin_title: Option<String>,
+
     /// Fetch per-device detail records (EMDN nomenclature = "Zweckbestimmung",
     /// additional description, and MDR/IVD yes/no characteristics) via the
     /// /public/udi/udi-dis/{id}/details endpoint and write them to SQLite.
@@ -494,6 +507,21 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             args.cc.as_deref(),
             args.update_draft.as_deref(),
         )?;
+        return Ok(());
+    }
+
+    // Handle --linkedin-pdf mode (publish a PDF document post, standalone)
+    if let Some(ref pdf) = args.linkedin_pdf {
+        let txt = args
+            .linkedin_text
+            .as_ref()
+            .ok_or("--linkedin-pdf needs --linkedin-text <file>")?;
+        let text = std::fs::read_to_string(txt)?;
+        let title = args.linkedin_title.clone().unwrap_or_else(|| {
+            pdf.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()
+        });
+        let url = linkedin::publish_document(pdf, &title, text.trim())?;
+        println!("{}", url);
         return Ok(());
     }
 
