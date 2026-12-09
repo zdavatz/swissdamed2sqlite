@@ -1110,6 +1110,20 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "Fournitures Hospitalieres Industrie",
     "Vidéo Interventionnelle Médicale Scientifique SA (VIMS)",
     "Dentaurum GmbH & Co. KG",
+    // 09.12.2026: whole-catalogue clinical makers. Medos = DePuy Synthes spine
+    // (screws, trays, instruments; "Cervical" / "Lumbar" -> 22.12.01 / 22.15.01,
+    // 1,234 rows); Zibo Qiaosend + PHOENIX = hospital IV sets on the
+    // 99.30.06.02 watch code; Xodus = OR positioning pads / straps; G&H Wire =
+    // orthodontics; Moeller = liposuction / vertebroplasty cannulas; LiDCO =
+    // hemodynamic monitor cables (21.07.02 sensor magnet); MTW = GI endoscopy.
+    "Medos International Sàrl",
+    "Zibo Qiaosend Medical Articles Co., Ltd.",
+    "PHOENIX S.r.l.",
+    "Xodus Medical Inc",
+    "G&H Wire Company, Inc.",
+    "Möller Medical GmbH",
+    "LiDCO Ltd",
+    "MTW - Endoskopie W. Haag KG",
     "Metrex Research LLC",
     "Metrex Research LLC dba Orascoptic",
     "Stryker Leibinger GmbH & Co. KG",
@@ -3098,6 +3112,24 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["saugkompresse", "unsteril", "fuhrmann"],
     &["wundpflaster", "fink & walter"],
     &["injektionspflaster", "fink & walter"],
+    // 09.12.2026: Ofa "Herzog sport compression" socks (no Swiss class, the
+    // Bauerfeind sports-sock precedent); Rolyan arm-exercise devices; jejunostomy
+    // tray (enteral, feeding-tube precedent); FemoStop femoral compression; Scholl
+    // fungal-nail kit; Sissel knee roller; ophthalmic BSS eye lotion.
+    &["herzog sport compression"],
+    &["arm exercise", "performance health"],
+    &["jejunostomy tray"],
+    &["femostop"],
+    &["nagelpilz"],
+    &["fungal nail"],
+    &["knee roller"],
+    &["balanced salt solution"],
+    // Nasal-rinse salt, CSF-drainage accessory, Vygon Nutrisafe2 sampling straws
+    // (enteral; revisit with the 2027 edition, ch. 03.01 adds drawing straws).
+    &["nasenspuelsalz"],
+    &["csf-drainage"],
+    &["nutrisafe2", "sampling"],
+    &["gastric aspirator"],
     // Diabetic (protective) socks are not a medical compression Pflichtleistung.
     // SIGVARIS's "DIABETIC COMPRESSION SOCKS" (14 rows) rode "compression" onto
     // 17.15.03 Arm-Kompressionsbandage (wrong region) and, once fenced there,
@@ -3375,7 +3407,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // "care solution" / "lens case": Bausch & Lomb ReNu / Biotrue lens-care
     // solutions are not lenses (29.09.2026).
     (&["contact lens"], &["diagnostic", "gonio", "insertion", "removal", "care solution", "lens case", "hydrating drops", "peroxide"], "25.01.01.00.1"),
-    (&["kontaktlinse"], &["diagnostik", "gonio", "insertion", "removal", "pflegemittel", "pflegemitel", "linsenbehaelter", "linsenlosung", "linsenloesung"], "25.01.01.00.1"),
+    (&["kontaktlinse"], &["diagnostik", "gonio", "insertion", "removal", "pflegemittel", "pflegemitel", "linsenbehaelter", "linsenlosung", "linsenloesung", "etui", "pinzette"], "25.01.01.00.1"),
     // Moretti "Scarpe ortopediche 4USOFT" — orthopaedic therapy shoes, same
     // treatment as Künzli rehab shoes → 26.01.04.01 Spezialschuhe für Orthesen,
     // not 26.01.02 Schuhzurichtungen (shoe modifications), where the bare
@@ -3641,7 +3673,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
         // "trionic" = Trionic Walker all-terrain rollator (09.10.2026).
         // "sunrise medical" = rollators with seat, EMDN Y120609 (23.10.2026).
         // "sara stedy" = Arjo standing / transfer aid (03.11.2026).
-        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy", "shunkangda", "sitzstock"],
+        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy", "shunkangda", "sitzstock", "keile set"],
         "22.02.04.00.1",
     ),
     // --- Jul 10 2026 (intra-day) ---
@@ -4213,6 +4245,39 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["idealbinde", "fink & walter"], &[], "35.01.07.01.1"),
     (&["kohaesive", "fixierbinde", "fink & walter"], &[], "35.01.07.20.1"),
     (&["vlieskompresse", "unsteril", "fink & walter"], &[], "35.01.01.20.1"),
+    // --- 09.12.2026 ---
+    // Ofa Bamberg "Dynamics" serial orthoses and bandages had scored to the ch. 23
+    // Massorthesen codes (readings, the ch. 22 audit policy).
+    (&["dynamics carpalorthese", "ofa bamberg"], &[], "22.07.01.00.1"),
+    (&["dynamics daumenorthese", "ofa bamberg"], &[], "22.07.01.00.1"),
+    (&["dynamics handgelenkorthese", "ofa bamberg"], &[], "22.07.01.00.1"),
+    (&["dynamics ellenbogenbandage", "ofa bamberg"], &[], "05.08.05.00.1"),
+    (&["dynamics hallux valgus schuhe", "ofa bamberg"], &[], "26.01.04.02.1"),
+    (&["dynamics knielagerungsschiene", "ofa bamberg"], &[], "22.04.03.00.1"),
+    (&["dynamics knieorthese", "ofa bamberg"], &[], "22.04.01.00.1"),
+    (&["dynamics osg schnuerorthese", "ofa bamberg"], &[], "22.02.10.00.1"),
+    // Performance Health (Rolyan / Sammons Preston) prefab splints off ch. 23.
+    // The product name (TAP splint, Kwik-Form resting / progressive splints) sits
+    // only in additionalDescription; the matcher sees the generic trade name.
+    (&["wrist based cmc", "performance health"], &[], "22.07.01.00.1"),
+    (&["orthosis splints", "performance health"], &[], "22.07.03.00.1"),
+    (&["elbow orthosis splint", "performance health"], &[], "22.08.04.00.1"),
+    (&["shoulder immobilizer", "performance health"], &[], "22.09.01.00.1"),
+    // Orkla Wound Care (Cederroth / Salvequick): cohesive foam bandage off
+    // 35.05.03 Hydropolymere; finger plasters off the finger-orthosis codes.
+    (&["soft foam bandage", "orkla"], &["dispenser"], "35.01.07.20.1"),
+    (&["finger bandage", "salvequick"], &[], "35.01.10.10.1"),
+    (&["salv+pl", "orkla"], &[], "35.01.10.10.1"),
+    // PARI BABY nebuliser face masks had scored to 31.30.03 (tracheostoma mask).
+    (&["pari baby mask"], &[], "14.01.30.10.3"),
+    // HORIZONTE Projects (filed 09.12.): elastic knee / back supports with cooling
+    // pads had scored to the ch. 23 knee / hand codes. Innova Vision daily hydrogel
+    // contact lenses (name = water content only) had scored to the hydrogel dressing.
+    (&["knee", "horizonte projects"], &[], "05.04.10.00.1"),
+    (&["back brace", "horizonte projects"], &[], "05.14.01.00.1"),
+    (&["knie", "horizonte projects"], &[], "05.04.10.00.1"),
+    (&["ruecken", "horizonte projects"], &[], "05.14.01.00.1"),
+    (&["water content", "innova vision"], &[], "25.01.01.00.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
