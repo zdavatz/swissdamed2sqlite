@@ -1124,6 +1124,11 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "Möller Medical GmbH",
     "LiDCO Ltd",
     "MTW - Endoskopie W. Haag KG",
+    // 10.12.2026: PET infusion system; ophthalmic surgery.
+    "Bracco Diagnostic Inc.",
+    "Geuder AG",
+    "Moria S.A.",
+    "Miltenyi Biotec B.V. & Co. KG",
     "Metrex Research LLC",
     "Metrex Research LLC dba Orascoptic",
     "Stryker Leibinger GmbH & Co. KG",
@@ -3130,6 +3135,27 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["csf-drainage"],
     &["nutrisafe2", "sampling"],
     &["gastric aspirator"],
+    // 10.12.2026: VYGON neonatal hospital catheters / drains / regional-anaesthesia
+    // fixation, nephrostomy kits, cervical biopsy punches, Theraband pulley, PARI
+    // VORTEX holding chambers (no spacer position), hypoxia trainers, cosmetic O2.
+    &["umbilical catheter"],
+    &["trocar drain"],
+    &["nutrisafe2"],
+    &["regional anaesthesia"],
+    &["surfcath"],
+    &["velcro", "vygon"],
+    &["nephrostomy kit"],
+    &["nephrostomy balloon"],
+    &["biopsy punch"],
+    &["shoulder pulley"],
+    &["vortex", "pari gmbh"],
+    &["hypoxcontrol"],
+    &["beaute o2"],
+    &["seldinger introducer"],
+    &["conditioning solution"],
+    &["haemodialysis tubing"],
+    &["liegebaer"],
+    &["stehgeraet"],
     // Diabetic (protective) socks are not a medical compression Pflichtleistung.
     // SIGVARIS's "DIABETIC COMPRESSION SOCKS" (14 rows) rode "compression" onto
     // 17.15.03 Arm-Kompressionsbandage (wrong region) and, once fenced there,
@@ -3406,7 +3432,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // not lenses (11.09.2026).
     // "care solution" / "lens case": Bausch & Lomb ReNu / Biotrue lens-care
     // solutions are not lenses (29.09.2026).
-    (&["contact lens"], &["diagnostic", "gonio", "insertion", "removal", "care solution", "lens case", "hydrating drops", "peroxide"], "25.01.01.00.1"),
+    (&["contact lens"], &["diagnostic", "gonio", "insertion", "removal", "care solution", "lens case", "hydrating drops", "peroxide", "conditioning"], "25.01.01.00.1"),
     (&["kontaktlinse"], &["diagnostik", "gonio", "insertion", "removal", "pflegemittel", "pflegemitel", "linsenbehaelter", "linsenlosung", "linsenloesung", "etui", "pinzette"], "25.01.01.00.1"),
     // Moretti "Scarpe ortopediche 4USOFT" — orthopaedic therapy shoes, same
     // treatment as Künzli rehab shoes → 26.01.04.01 Spezialschuhe für Orthesen,
@@ -4278,6 +4304,33 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["knie", "horizonte projects"], &[], "05.04.10.00.1"),
     (&["ruecken", "horizonte projects"], &[], "05.14.01.00.1"),
     (&["water content", "innova vision"], &[], "25.01.01.00.1"),
+    // 10.12.2026: HORIZONTE ankle / thumb supports had scored to ch. 23; 3-Point
+    // Oval-8 ring splints to 23.20.01; PARI soft nebuliser masks to the tracheostoma
+    // mask; Intersurgical aerosol masks to the nebuliser; medicap stationary O2
+    // concentrators (Précise / 5000) to the portable position.
+    (&["ankle", "horizonte projects"], &[], "05.02.10.00.1"),
+    (&["fussgelenk", "horizonte projects"], &[], "05.02.10.00.1"),
+    (&["thumb", "horizonte projects"], &[], "05.07.01.00.1"),
+    (&["daumen", "horizonte projects"], &[], "05.07.01.00.1"),
+    (&["oval-8", "3-point products"], &[], "22.06.01.00.1"),
+    (&["pari masks soft"], &["vortex"], "14.01.30.10.3"),
+    (&["aerosol and oxygen face mask", "intersurgical"], &[], "14.01.30.10.3"),
+    (&["15000", "medicap homecare"], &["hypox", "beaute"], "14.10.20.01.1"),
+    (&["oxygen concentrator", "medicap homecare"], &["hypox", "beaute"], "14.10.20.00.1"),
+    // VYGON PVC Nelaton / coude vesical catheters had scored to 03.07.09.05
+    // (Venenverweilkanüle); uncoated single-use catheters (a reading).
+    (&["vesical catheter", "vygon"], &[], "15.10.01.00.1"),
+    // LEINA elastic fixing bandage (05.20.04 Tape) and Allenspach Artroskin K knee
+    // compression bandage (arm code), filed 10.12.
+    (&["fixierbinde", "leina-werke"], &[], "35.01.07.01.1"),
+    (&["artroskin k", "allenspach"], &[], "05.04.10.00.1"),
+    // OKIN AG (filed 10.12., names only, no details yet) serial braces off ch. 23
+    // — readings from the product names, awaiting maintainer approval.
+    (&["shoulder sling", "okin ag"], &[], "22.09.01.00.1"),
+    (&["shoulder brace", "okin ag"], &[], "22.09.03.00.1"),
+    (&["knee brace one", "okin ag"], &[], "22.04.01.00.1"),
+    (&["ankle brace one", "okin ag"], &[], "22.02.02.00.1"),
+    (&["elbow brace", "okin ag"], &[], "22.08.04.00.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
