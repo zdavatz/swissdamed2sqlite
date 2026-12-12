@@ -1129,6 +1129,31 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "Geuder AG",
     "Moria S.A.",
     "Miltenyi Biotec B.V. & Co. KG",
+    // 12.12.2026 (each 100 % FP, whole clinical catalogues): hip / knee / spine /
+    // ankle implants and arthroscopy; ophthalmic surgery; dental; lithotripsy
+    // ("Trilogy" pin); interventional urology; RF / neurostimulation; hospital IV
+    // sets; organ perfusion; dialysis; blood-gas / BP monitoring; hospital chest
+    // drainage; patient-lift slings.
+    "AMPLITUDE",
+    "Clariance SAS",
+    "Dieter Marquardt Medizintechnik GmbH",
+    "Parcus Medical LLC",
+    "Hurricane Medical",
+    "Iridex Corporation",
+    "Dentsply LLC",
+    "SMILE Dental-Handelsgesellschaft mbH",
+    "A. Schweickhardt GMbH & Co.KG",
+    "E.M.S. Electro Medical Systems S.A.",
+    "Boston Scientific Coorpration",
+    "BSC Neuromodulation Corp",
+    "inomed Medizintechnik GmbH",
+    "BD Switzerland Sàrl",
+    "Transmedics Inc",
+    "Fresenius Medical Care AG",
+    "Radiometer Medicals ApS",
+    "SunTech Medical Inc",
+    "Teleflex Medical Inc.",
+    "aks Aktuelle Krankenpflege Systeme GmbH",
     "Metrex Research LLC",
     "Metrex Research LLC dba Orascoptic",
     "Stryker Leibinger GmbH & Co. KG",
@@ -3156,6 +3181,30 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["haemodialysis tubing"],
     &["liegebaer"],
     &["stehgeraet"],
+    // 12.12.2026: Drive Medical soft-foam mattresses (-> 17.05.01) and children's
+    // walking frames, F&P humidifier sensor cartridge (21.07.02 magnet), B. Braun
+    // drainage adapter, O2 flow meter, ewimed-type dressing set, PAVIS hernia pads,
+    // Holthaus first-aid field dressings, Allenspach spare parts and calf sleeve
+    // (no position), ASP / Rolyan therapy aids and padding.
+    &["weichlagerungsmatratze"],
+    &["kinder-gehhilfe"],
+    &["sensor cartridge"],
+    &["combifix adapter"],
+    &["oxygen liter meter"],
+    &["drainova", "verbandmaterial"],
+    &["cuscinetto erniario"],
+    &["verbandpaeckchen", "holthaus"],
+    &["artroskin u", "allenspach"],
+    &["extension strap", "allenspach"],
+    &["ersatzvelcro", "allenspach"],
+    &["ersatzpolster", "allenspach"],
+    &["dexterity test", "asp global"],
+    &["finger separator", "asp global"],
+    &["finger hooks", "asp global"],
+    &["finger cushion", "asp global"],
+    &["gel padding", "asp global"],
+    &["pulley", "asp global"],
+    &["abduction ladder"],
     // Diabetic (protective) socks are not a medical compression Pflichtleistung.
     // SIGVARIS's "DIABETIC COMPRESSION SOCKS" (14 rows) rode "compression" onto
     // 17.15.03 Arm-Kompressionsbandage (wrong region) and, once fenced there,
@@ -3625,7 +3674,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // Sparablanc (transparent + textile) plaster spools → Heft-/Fixier-Pflaster.
     (&["sparablanc"], &[], "35.01.09.03.1"),
     // Combifix elastic cohesive gauze bandage → Gazebinden elastisch, kohäsiv.
-    (&["combifix"], &[], "35.01.06.12.1"),
+    (&["combifix"], &["adapter"], "35.01.06.12.1"),
     // Coop Conviva Protect+ waterproof sterile dressing → Schnellverbände.
     (&["conviva protect"], &[], "35.01.10.12.1"),
     // Eurosirel "CLASSIC PLASTER FOR MEDICAL TREATMENT" Flawa retail strips
@@ -3699,7 +3748,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
         // "trionic" = Trionic Walker all-terrain rollator (09.10.2026).
         // "sunrise medical" = rollators with seat, EMDN Y120609 (23.10.2026).
         // "sara stedy" = Arjo standing / transfer aid (03.11.2026).
-        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy", "shunkangda", "sitzstock", "keile set"],
+        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy", "shunkangda", "sitzstock", "keile set", "gehhilfe", "gehtrainer"],
         "22.02.04.00.1",
     ),
     // --- Jul 10 2026 (intra-day) ---
@@ -3981,6 +4030,8 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // KOB long-stretch bandages 656 fine / 666 forte -> Langzug; no width stated, 8 cm as default.
     (&["long stretch compression bandage", "kob gmbh"], &[], "17.30.01.10.1"),
     // Bard hydrogel-coated Foley (indwelling) catheters had scored to a hydrogel wound dressing.
+    // Lubri-Sil is an all-silicone Foley; the tray name also lists latex Biocath (12.12.2026).
+    (&["foley catheter", "lubri-sil uriplan", "c. r. bard"], &[], "15.11.10.00.1"),
     (&["foley catheter", "all-silicone", "c. r. bard"], &[], "15.11.10.00.1"),
     (&["foley catheter", "latex", "c. r. bard"], &["silicone"], "15.11.01.00.1"),
     // Bard BIOCATH = hydrogel-coated latex Foley (latex not stated in the row — a reading from the product line), 19.11.2026.
@@ -4325,12 +4376,46 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["fixierbinde", "leina-werke"], &[], "35.01.07.01.1"),
     (&["artroskin k", "allenspach"], &[], "05.04.10.00.1"),
     // OKIN AG (filed 10.12., names only, no details yet) serial braces off ch. 23
-    // — readings from the product names, awaiting maintainer approval.
+    // — readings from the product names, approved by the maintainer.
     (&["shoulder sling", "okin ag"], &[], "22.09.01.00.1"),
     (&["shoulder brace", "okin ag"], &[], "22.09.03.00.1"),
     (&["knee brace one", "okin ag"], &[], "22.04.01.00.1"),
     (&["ankle brace one", "okin ag"], &[], "22.02.02.00.1"),
     (&["elbow brace", "okin ag"], &[], "22.08.04.00.1"),
+    // --- 12.12.2026, serial products off the ch. 23 Massorthesen codes
+    // (readings from the product names, ch. 22 audit policy) ---
+    // ASP Global (Rolyan).
+    (&["post-op shoe", "asp global"], &[], "26.01.04.02.1"),
+    (&["abduction sling", "asp global"], &[], "22.09.03.00.1"),
+    (&["shoulder immobilizer", "asp global"], &[], "22.09.01.00.1"),
+    (&["stocking aid", "asp global"], &[], "17.12.01.01.1"),
+    (&["stocking donner", "asp global"], &[], "17.12.01.01.1"),
+    // Allenspach: wrist splints / lacers, ankle brace, knee braces, foot splint.
+    (&["allcool wrist brace", "allenspach"], &[], "22.07.01.00.1"),
+    (&["allsport ankle brace", "allenspach"], &["extension strap"], "22.02.02.00.1"),
+    (&["airtx", "rom", "allenspach"], &[], "22.04.02.00.1"),
+    (&["airtx", "allenspach"], &[], "22.04.01.00.1"),
+    (&["jeans post-op", "allenspach"], &[], "22.04.03.00.1"),
+    (&["jura knieschiene", "allenspach"], &[], "22.04.03.00.1"),
+    (&["alu foot lagerungsschiene", "allenspach"], &[], "22.03.01.00.1"),
+    // Gibaud.
+    (&["gibortho a air", "gibaud"], &[], "22.02.01.00.1"),
+    (&["stab cheville gibortho", "gibaud"], &[], "22.02.02.00.1"),
+    (&["attelle poignet doigt", "gibaud"], &[], "22.07.03.00.1"),
+    (&["tennis elbow", "gibaud"], &[], "22.08.06.00.1"),
+    // PAVIS (Italian; the deviceName is only the product line).
+    (&["aste policentriche", "pavis spa"], &[], "22.04.01.00.1"),
+    (&["lca-lcp", "pavis spa"], &[], "22.04.01.00.1"),
+    (&["lieve instabilita", "pavis spa"], &[], "22.04.01.00.1"),
+    (&["stabilizzatore di rotula", "pavis spa"], &[], "05.04.13.00.1"),
+    (&["sottorotuleo", "pavis spa"], &[], "22.04.10.00.1"),
+    (&["ginocchiera", "pavis spa"], &[], "05.04.10.00.1"),
+    (&["tutore per la caviglia", "pavis spa"], &[], "22.02.02.00.1"),
+    (&["polsiera elastica", "pavis spa"], &[], "05.07.10.00.1"),
+    // Finger / injection plasters and an aluminised compress.
+    (&["finger dressing", "leukoplast", "bsn medical"], &[], "35.01.10.10.1"),
+    (&["injektionspflaster", "holthaus"], &[], "35.01.10.10.1"),
+    (&["alumed", "wundkompresse", "holthaus"], &[], "35.01.02.01.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
