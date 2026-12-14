@@ -122,6 +122,15 @@ pub struct Args {
     #[arg(long, default_value_t = 50)]
     pub page_size: u32,
 
+    /// Number of parallel worker threads for downloading the product list
+    #[arg(long, default_value_t = 16)]
+    pub list_threads: u32,
+
+    /// Reuse the product list saved by the previous run (at most 12 h old) instead
+    /// of downloading it again, e.g. for a verification run
+    #[arg(long, conflicts_with = "file")]
+    pub reuse_list: bool,
+
     /// Deploy SQLite DB to remote server via scp
     #[arg(long)]
     pub deploy: bool,
@@ -644,12 +653,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         (args.csv, args.sqlite)
     };
 
-    let values = if let Some(ref path) = args.file {
-        eprintln!("Loading from file: {}", path.display());
-        download::load_json_file(path)?
-    } else {
-        download::download_all_pages(args.page_size)?
-    };
+    let values = download::udi_list(&args)?;
 
     if values.is_empty() {
         eprintln!("No data found.");

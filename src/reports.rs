@@ -79,12 +79,7 @@ fn output_results(
 
 pub fn run_migel(args: &Args) -> Result<(), Box<dyn std::error::Error>> {
     // 1. Get swissdamed data
-    let values = if let Some(ref path) = args.file {
-        eprintln!("Loading from file: {}", path.display());
-        load_json_file(path)?
-    } else {
-        download_all_pages(args.page_size)?
-    };
+    let values = crate::download::udi_list(args)?;
 
     if values.is_empty() {
         eprintln!("No data found.");
@@ -631,12 +626,7 @@ pub fn run_ch_rep_mandates(args: &Args) -> Result<(), Box<dyn std::error::Error>
 // --- Company ranking by product count ---
 
 pub fn run_company_ranking(args: &Args) -> Result<(), Box<dyn std::error::Error>> {
-    let values = if let Some(ref path) = args.file {
-        eprintln!("Loading from file: {}", path.display());
-        load_json_file(path)?
-    } else {
-        download_all_pages(args.page_size)?
-    };
+    let values = crate::download::udi_list(args)?;
 
     if values.is_empty() {
         eprintln!("No data found.");

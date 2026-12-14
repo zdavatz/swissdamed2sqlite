@@ -771,10 +771,6 @@ pub fn update_details(
 
 /// Standalone `--details-update`: download the list and run an incremental update.
 pub fn run_update(args: &crate::Args) -> Result<(), Box<dyn std::error::Error>> {
-    let values = if let Some(ref path) = args.file {
-        crate::download::load_json_file(path)?
-    } else {
-        crate::download::download_all_pages(args.page_size)?
-    };
+    let values = crate::download::udi_list(args)?;
     update_details(&values, args.details_threads)
 }
