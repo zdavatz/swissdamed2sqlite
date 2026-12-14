@@ -1148,6 +1148,9 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "BSC Neuromodulation Corp",
     "inomed Medizintechnik GmbH",
     "BD Switzerland Sàrl",
+    // 14.12.2026: reusable surgical / dental instruments; contrast-media kits
+    "Helmut Zepf Medizintechnik GmbH",
+    "MEDICAL DEVICE SRL [IT]",
     "Transmedics Inc",
     "Fresenius Medical Care AG",
     "Radiometer Medicals ApS",
@@ -3205,6 +3208,8 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["gel padding", "asp global"],
     &["pulley", "asp global"],
     &["abduction ladder"],
+    // 14.12.2026: Cardinal Health ECG monitoring electrodes with hydrogel (-> 35.05.09.01)
+    &["electrode", "hydrogel", "monitoring"],
     // Diabetic (protective) socks are not a medical compression Pflichtleistung.
     // SIGVARIS's "DIABETIC COMPRESSION SOCKS" (14 rows) rode "compression" onto
     // 17.15.03 Arm-Kompressionsbandage (wrong region) and, once fenced there,
