@@ -1151,6 +1151,29 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     // 14.12.2026: reusable surgical / dental instruments; contrast-media kits
     "Helmut Zepf Medizintechnik GmbH",
     "MEDICAL DEVICE SRL [IT]",
+    // 15.12.2026: hospital gas pipeline regulators (Heyer-Aerotech class); OR-table
+    // transfer boards and knee crutches; ophthalmic surgery; brachytherapy;
+    // patient-transfer / bath aids; surgical robotics; spinal instruments;
+    // endoscopy; dental needles and impression silicones; surgical instruments;
+    // NMES device straps; defibrillator batteries; urethral bulking gel; shower
+    // cast protectors; nasal spray pumps
+    "Greggersen Gasetechnik GmbH",
+    "MAQUET GmbH",
+    "E. Janach srl",
+    "Nucletron B.V.",
+    "Petermann GmbH",
+    "Blue Belt Technologies, Inc.",
+    "Silony Medical International AG",
+    "privelop-spine ag",
+    "Xion GmbH",
+    "Hager & Werken GmbH & Co. KG",
+    "DMP Dental Industry S.A.",
+    "Fame Devices Corporation (Private) Limited",
+    "FirstKind Limited",
+    "GS Elektromedizinische Geräte G. Stemple GmbH / Corpuls",
+    "CONTURA International A/S",
+    "Thesis Technology Products Ltd",
+    "ASM Aerosol-Service AG",
     "Transmedics Inc",
     "Fresenius Medical Care AG",
     "Radiometer Medicals ApS",
@@ -3210,6 +3233,16 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["abduction ladder"],
     // 14.12.2026: Cardinal Health ECG monitoring electrodes with hydrogel (-> 35.05.09.01)
     &["electrode", "hydrogel", "monitoring"],
+    // 15.12.2026: thermometer "flexible Spitze" (-> 15.10.01.01), cold-sore patch,
+    // lubricant gel (-> catheter positions), swallowing gel (-> Dosierbox),
+    // foam seat ring (-> Pelotte), orthodontic wax (-> Hand-Orthese)
+    &["fieberthermometer"],
+    &["cold sore"],
+    &["herpesblaeschen"],
+    &["k-y gleitgel"],
+    &["schluckgel"],
+    &["sitzring"],
+    &["ortho wax"],
     // Diabetic (protective) socks are not a medical compression Pflichtleistung.
     // SIGVARIS's "DIABETIC COMPRESSION SOCKS" (14 rows) rode "compression" onto
     // 17.15.03 Arm-Kompressionsbandage (wrong region) and, once fenced there,
@@ -4396,7 +4429,18 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["stocking aid", "asp global"], &[], "17.12.01.01.1"),
     (&["stocking donner", "asp global"], &[], "17.12.01.01.1"),
     // Allenspach: wrist splints / lacers, ankle brace, knee braces, foot splint.
-    (&["allcool wrist brace", "allenspach"], &[], "22.07.01.00.1"),
+    // 15.12.2026: Allenspach re-filed the wrist range under deviceName
+    // "Handtherapie" -- key on the trade names instead.
+    (&["allcool", "allenspach"], &[], "22.07.01.00.1"),
+    (&["wrist brace al", "allenspach"], &[], "22.07.01.00.1"),
+    (&["wrist fast lacer", "allenspach"], &[], "22.07.01.00.1"),
+    (&["daumeneinschluss", "allenspach"], &[], "22.07.01.00.1"),
+    // 15.12.2026: F&P Evora CPAP nasal masks (scored to 14.03.01 PEP-Geraet)
+    (&["evora", "fisher & paykel"], &[], "14.11.05.00.1"),
+    // 15.12.2026: Hallufix forefoot bandage with pad (scored to 05.14.01 Lumbal)
+    (&["mittelfussbandage", "ludwig bertram"], &[], "05.01.02.00.1"),
+    // 15.12.2026: sterile folded gauze swabs (scored to 99.30.03.01 Schlitz-Set)
+    (&["sterile gauze swabs", "yancheng zaichuang"], &[], "35.01.01.03.1"),
     (&["allsport ankle brace", "allenspach"], &["extension strap"], "22.02.02.00.1"),
     (&["airtx", "rom", "allenspach"], &[], "22.04.02.00.1"),
     (&["airtx", "allenspach"], &[], "22.04.01.00.1"),
