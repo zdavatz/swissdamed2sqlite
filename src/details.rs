@@ -487,6 +487,9 @@ pub const LIMB_PROSTHESIS_MIGEL_CODE: &str = "24.03.01.00.1";
 /// EMDN, so this is the only way to route by nomenclature. Best-effort: an
 /// empty set when no details DB exists (rows filed today are only seen from
 /// the next run on, once the incremental update has fetched their details).
+/// Implantable rows are skipped (23.12.2026): an osseointegrated limb fixture
+/// (Permedica OPL) or a cosmetic calf implant (Eurosilicone) carries a
+/// limb-prosthesis EMDN but is surgery, not an orthopaedic-technician's prosthesis.
 pub fn load_udis_with_emdn_prefix(
     db_dir: &std::path::Path,
     prefixes: &[&str],
@@ -503,7 +506,10 @@ pub fn load_udis_with_emdn_prefix(
     };
     for pre in prefixes {
         let Ok(mut stmt) =
-            conn.prepare("SELECT udiDiCode FROM udi_details WHERE emdnCode LIKE ?1 || '%'")
+            conn.prepare(
+            "SELECT udiDiCode FROM udi_details WHERE emdnCode LIKE ?1 || '%' \
+             AND COALESCE(implantable, '') <> 'true'",
+        )
         else {
             continue;
         };
