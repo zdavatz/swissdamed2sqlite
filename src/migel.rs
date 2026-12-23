@@ -4901,6 +4901,10 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["^bort stabilo fa", "bort gmbh"], &[], "22.15.01.00.1"),
     (&["^bort", "rueckenbandage", "bort gmbh"], &[], "05.14.01.00.1"),
     (&["^activecolor® rueckenbandage", "bort gmbh"], &[], "05.14.01.00.1"),
+    // 23.12.2026: Nimmu "Nimm Lift" drop-foot orthoses and Catell finger orthoses off ch. 23 (readings).
+    (&["nimm lift orthosis", "nimmu"], &[], "22.03.05.00.1"),
+    (&["buddy straps", "catell"], &[], "22.06.01.00.1"),
+    (&["finger contracture", "catell"], &[], "22.06.03.00.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
