@@ -3420,6 +3420,7 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["underpad", "zarys"],
     &["luer", "connector", "coloplast"],
     &["x-flow"],
+    &["dorsoxpress verlaengerungs"],
     &["cloth electrodes"],
     &["neutral electrode"],
     &["smartcare"],
@@ -3775,7 +3776,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // 19.09.2026: the pin also lifted 101 previously unmatched genuine rows
     // (PRIM Fajas 70, Orthobroker 22, Mediroyal SRX 9); "rib belt" / "splint"
     // added so Orthobroker rib belts and SpineBoard splint inserts stay out.
-    (&["back support"], &["abdominal", "cervical", "lumbo sacral", "orthosis", "rib belt", "splint", "armrest", "wheelchair", "cascade designs"], "05.14.01.00.1"),
+    (&["back support"], &["abdominal", "cervical", "lumbo sacral", "orthosis", "rib belt", "splint", "armrest", "wheelchair", "cascade designs", "bort gmbh"], "05.14.01.00.1"),
     // Respironics home ventilators → 14.12.02 Heimbeatmungsgerät, Miete.
     // The Bezeichnung compound "Heimbeatmungsgerät" is unreachable via the
     // ventilator→beatmungsgeraet enrichment. MUST come before the PAP rules:
@@ -4815,15 +4816,109 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["finger dressing", "leukoplast", "bsn medical"], &[], "35.01.10.10.1"),
     (&["injektionspflaster", "holthaus"], &[], "35.01.10.10.1"),
     (&["alumed", "wundkompresse", "holthaus"], &[], "35.01.02.01.1"),
+    // 23.12.2026: BORT serial orthoses and supports off the ch. 23 Massorthesen codes (readings).
+    // BORT files one deviceName per product group listing every sibling, so these pins
+    // anchor (`^`) on the row's own trade name, which leads the matcher text.
+    (&["^activecolor sport knoechelbandage", "bort gmbh"], &[], "05.02.10.00.1"),
+    (&["^activecolor® knoechelbandage", "bort gmbh"], &[], "05.02.10.00.1"),
+    (&["^bort zweizug knoechelstuetze", "bort gmbh"], &[], "05.02.10.00.1"),
+    (&["^bort generation knoechelbandage", "bort gmbh"], &[], "05.02.10.00.1"),
+    (&["^bort activmed knoechelbandage plus", "bort gmbh"], &[], "05.02.12.00.1"),
+    (&["^bort activmed knoechelbandage", "bort gmbh"], &[], "05.02.10.00.1"),
+    (&["^bort helix s", "bort gmbh"], &[], "05.02.13.00.1"),
+    (&["^bort stabilo knoechelstuetze", "bort gmbh"], &[], "22.02.02.00.1"),
+    (&["^bort kniebandage mit einstellbarem", "bort gmbh"], &[], "22.04.01.00.1"),
+    (&["^bort kniebandage mit patella", "bort gmbh"], &[], "05.04.12.00.1"),
+    (&["^bort kniebandage", "bort gmbh"], &[], "05.04.10.00.1"),
+    (&["^activecolor sport kniebandage", "bort gmbh"], &[], "05.04.10.00.1"),
+    (&["^activecolor® kniebandage", "bort gmbh"], &[], "05.04.10.00.1"),
+    (&["^bort zweizug kniestuetze", "bort gmbh"], &[], "05.04.10.00.1"),
+    (&["^bort activemed kniebandage", "bort gmbh"], &[], "05.04.10.00.1"),
+    (&["^bort generation kniebandage plus", "bort gmbh"], &[], "05.04.12.00.1"),
+    (&["^bort generation kniebandage", "bort gmbh"], &[], "05.04.10.00.1"),
+    (&["^bort stabilogen", "bort gmbh"], &[], "05.04.12.00.1"),
+    (&["^bort stabilo kniebandage spezialweit", "bort gmbh"], &[], "05.04.12.00.1"),
+    (&["^bort stabilo kniebandage", "bort gmbh"], &[], "22.04.01.00.1"),
+    (&["^bort stabilopro", "bort gmbh"], &[], "22.04.01.00.1"),
+    (&["^bort generation knieorthese", "bort gmbh"], &[], "22.04.01.00.1"),
+    (&["^bort generation soft oa", "bort gmbh"], &[], "22.04.02.00.1"),
+    (&["^bort oa-xpress", "bort gmbh"], &[], "22.04.02.00.1"),
+    (&["^bort osgood", "bort gmbh"], &[], "22.04.10.00.1"),
+    (&["^bort fillawant", "bort gmbh"], &[], "05.04.12.00.1"),
+    (&["^bort immob-schiene einstellbar", "bort gmbh"], &[], "22.04.04.00.1"),
+    (&["^bort immob-schiene", "bort gmbh"], &[], "22.04.03.00.1"),
+    (&["^activecolor sport ellenbogen", "bort gmbh"], &[], "05.08.05.00.1"),
+    (&["^activecolor® ellenbogen", "bort gmbh"], &[], "05.08.05.00.1"),
+    (&["^bort ellenbogenbandage", "bort gmbh"], &[], "05.08.05.00.1"),
+    (&["^bort zweizug ellenbogen", "bort gmbh"], &[], "05.08.05.00.1"),
+    (&["^bort activemed ellenbogen", "bort gmbh"], &[], "05.08.05.00.1"),
+    (&["^bort kubital ellenbogen-polster-bandage mass", "bort gmbh"], &[], "05.08.15.00.1"),
+    (&["^bort kubital", "bort gmbh"], &[], "05.08.07.00.1"),
+    (&["^bort kubifx", "bort gmbh"], &[], "22.08.03.00.1"),
+    (&["^bort ellenbogen- rom", "bort gmbh"], &[], "22.08.04.00.1"),
+    (&["^bort select epiplus mass", "bort gmbh"], &[], "05.08.15.00.1"),
+    (&["^bort select epiplus", "bort gmbh"], &[], "05.08.07.00.1"),
+    (&["^activecolor sport daumen-hand", "bort gmbh"], &[], "05.07.01.00.1"),
+    (&["^bort handgelenkstuetze mit alu", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort handgelenkstuetze mit", "bort gmbh"], &[], "05.07.10.00.1"),
+    (&["^activecolor® handgelenkstuetze mit schiene", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort arm- und handgelenkschiene", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort generation handgelenkorthese", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort manubasic plus", "bort gmbh"], &[], "05.07.11.00.1"),
+    (&["^bort sellaflex", "bort gmbh"], &[], "05.07.01.00.1"),
+    (&["^bort selladur", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort sellafix", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort sellaxpress", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort rhizoflex", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort daumenschiene", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort generation daumen", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort soft daumen", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort daumen-handorthese", "bort gmbh"], &[], "22.07.01.00.1"),
+    (&["^bort unterarm-handorthese", "bort gmbh"], &[], "22.07.03.00.1"),
+    (&["^bort stack", "bort gmbh"], &[], "22.06.03.00.1"),
+    (&["^bort digisoft", "bort gmbh"], &[], "22.06.01.00.1"),
+    (&["^bort mobidig", "bort gmbh"], &[], "22.06.05.00.1"),
+    (&["^bort generation rueckenorthese", "bort gmbh"], &[], "22.15.01.00.1"),
+    (&["^bort dorsoxpress 1", "bort gmbh"], &[], "05.14.02.00.1"),
+    (&["^bort dorsoxpress", "bort gmbh"], &[], "22.15.01.00.1"),
+    (&["^bort stabiloplus ueberbrueckungsorthese", "bort gmbh"], &[], "22.15.01.00.1"),
+    (&["^bort rueckenbandage fuer schwangere", "bort gmbh"], &[], "05.14.05.00.1"),
+    (&["^bort abdominalstuetze fuer schwangere", "bort gmbh"], &[], "05.11.06.00.1"),
+    (&["^bort rippenguertel", "bort gmbh"], &[], "05.13.02.00.1"),
+    (&["^bort elastischer rippenguertel", "bort gmbh"], &[], "05.13.02.00.1"),
+    (&["^bort stabilo basic", "bort gmbh"], &[], "05.14.02.00.1"),
+    (&["^bort stabilobasic", "bort gmbh"], &[], "05.14.02.00.1"),
+    (&["^bort vario basic rueckenbandage mit", "bort gmbh"], &[], "05.14.02.00.1"),
+    (&["^bort vario rueckenbandage mit", "bort gmbh"], &[], "05.14.02.00.1"),
+    (&["^bort select lady rueckenbandage mit", "bort gmbh"], &[], "05.14.02.00.1"),
+    (&["^bort select rueckenbandage mit", "bort gmbh"], &[], "05.14.02.00.1"),
+    (&["^bort select stabilogen mass", "bort gmbh"], &[], "05.04.15.00.1"),
+    (&["^bort select stabilogen", "bort gmbh"], &[], "05.04.12.00.1"),
+    (&["^bort select stabilo", "bort gmbh"], &[], "05.14.02.00.1"),
+    (&["^bort generation schulterorthese", "bort gmbh"], &[], "22.09.02.00.1"),
+    (&["^bort armtragegurt", "bort gmbh"], &[], "05.10.01.00.1"),
+    (&["^bort coxapro", "bort gmbh"], &[], "22.05.02.00.1"),
+    (&["^bort stabilo fa", "bort gmbh"], &[], "22.15.01.00.1"),
+    (&["^bort", "rueckenbandage", "bort gmbh"], &[], "05.14.01.00.1"),
+    (&["^activecolor® rueckenbandage", "bort gmbh"], &[], "05.14.01.00.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
 /// combined text. Returns the pinned MiGeL item if a rule fires and its
 /// position exists in the current XLSX (else falls through to the heuristic).
 fn find_forced_match(raw_combined: &str, migel_items: &[MigelItem]) -> Option<usize> {
+    // A token starting with `^` must sit at the very start of the text (23.12.2026).
+    // The matcher text begins with the row's own trade name, so `^bort sellafix`
+    // pins only the SellaFix row, not its siblings whose shared group deviceName
+    // ("BORT SellaDur / BORT SellaFix K / …") repeats every sibling's name.
+    let head = raw_combined.trim_start();
+    let has = |t: &&str| match t.strip_prefix('^') {
+        Some(p) => head.starts_with(p),
+        None => raw_combined.contains(t),
+    };
     for &(all_of, none_of, position_nr) in FORCED_MATCHES {
-        if all_of.iter().all(|t| raw_combined.contains(t))
-            && !none_of.iter().any(|t| raw_combined.contains(t))
+        if all_of.iter().all(has)
+            && !none_of.iter().any(has)
         {
             if let Some(idx) = migel_items.iter().position(|m| m.position_nr == position_nr) {
                 return Some(idx);
