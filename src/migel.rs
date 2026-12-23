@@ -1220,6 +1220,9 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "This AG",
     "Trusetal Verbandstoffwerk GmbH",
     "Tyber Medical LLC",
+    // Changzhou Intl. Trade = endoscopy irrigation tubing, CO2 tubes and polyp traps
+    // (EMDN K01 / A0701); "VTL/IT-005" landed on the 2027 enteral extension 03.01.05.03.
+    "Changzhou Intl. Trade & Enterprises Cooperative Co.,Ltd.",
     // 23.12.2026
     "AirLife Finland Oy",
     "Anthogyr",
@@ -1853,6 +1856,16 @@ pub fn enrich_with_german(text: &str) -> String {
 /// Format: (MiGeL code prefix, exclusion keyword).
 /// These prevent interventional/surgical devices from matching patient-facing MiGeL items.
 const NEGATIVE_KEYWORDS: &[(&str, &str)] = &[
+    // 01.01.2027 enteral block 03.01 (dry run 23.12.2026): hospital and surgical homonyms.
+    ("03.01", "depth gauge"),
+    ("03.01", "tiefenmessgeraet"),
+    ("03.01", "misuratore"),
+    ("03.01", "eeg"),
+    ("03.01", "co2"),
+    ("03.01", "charles cannula"),
+    ("03.01", "endotracheal"),
+    ("03.01", "aspiration tube"),
+    ("03.01", "pari lc"),
     // Dwelling catheters (15.11) should NOT match interventional devices
     ("15.11", "stent"),
     ("15.11", "endotracheal"),
@@ -2800,6 +2813,10 @@ pub fn parse_migel_items(path: &str) -> Result<Vec<MigelItem>, Box<dyn Error>> {
         item.all_keywords.dedup();
     }
 
+    // Ch. 36 (new 01.01.2027) lists FSMP special foods, not devices: no UDI row can be
+    // one, and its "Pädiatrie" wording pulled paediatric laryngoscopes in (23.12.2026).
+    items.retain(|m| !m.position_nr.starts_with("36."));
+
     Ok(items)
 }
 
@@ -3152,7 +3169,6 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // Cedic "Compat Buddy" gastrostomy feeding-tube extension sets (EMDN A030403,
     // enteral nutrition) rode "gastrostomy" onto 29.01.01 Stoma (27.10.2026);
     // enteral feeding is reimbursed as Spezialnahrung, MiGeL has no position.
-    &["feeding tube extension"],
     // Blood-bag "Transfer Bag" (Terumo) and IVF embryo-transfer catheters
     // (Vitrolife, KITAZATO) on 03.07.09.20 Transfer-Set (03.11.2026).
     &["transfer bag"],
@@ -3181,7 +3197,6 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["nobasplint"],
     // Gastrostomy feeding tubes (Cardinal KANGAROO -> 29.01.01): enteral feeding is Spezialnahrung, not MiGeL —
     // generalises the 30.10. Cedic "feeding tube extension" decision; 19.11.2026.
-    &["feeding tube"],
     // Symmetric Designs wheelchair seating (Respira back supports via the back-support pin, 343) and Headmaster
     // collar accessories (pads, straps, anterior supports, TOT tubing); the collar itself is pinned. 20.11.2026.
     &["wheelchair accessories", "symmetric designs"],
@@ -3271,7 +3286,6 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // fungal-nail kit; Sissel knee roller; ophthalmic BSS eye lotion.
     &["herzog sport compression"],
     &["arm exercise", "performance health"],
-    &["jejunostomy tray"],
     &["femostop"],
     &["nagelpilz"],
     &["fungal nail"],
@@ -3281,14 +3295,12 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // (enteral; revisit with the 2027 edition, ch. 03.01 adds drawing straws).
     &["nasenspuelsalz"],
     &["csf-drainage"],
-    &["nutrisafe2", "sampling"],
     &["gastric aspirator"],
     // 10.12.2026: VYGON neonatal hospital catheters / drains / regional-anaesthesia
     // fixation, nephrostomy kits, cervical biopsy punches, Theraband pulley, PARI
     // VORTEX holding chambers (no spacer position), hypoxia trainers, cosmetic O2.
     &["umbilical catheter"],
     &["trocar drain"],
-    &["nutrisafe2"],
     &["regional anaesthesia"],
     &["surfcath"],
     &["velcro", "vygon"],
@@ -3388,7 +3400,6 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["non-steril", "curea"],
     &["festkantige gazebinde"],
     &["nosepad"],
-    &["gastrostomy"],
     &["bandagehilfe", "softcompress"],
     &["sleepcompress"],
     // 23.12.2026: NOBAMED NOBACARE knee / thigh stockings, colour-coded by size = thrombosis
@@ -3613,13 +3624,42 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // exclusive corpus-wide (3 rows); the maker's genuine "Absorbent pad" (Vilowond®
     // → 35.05.05 Superabsorber) is untouched, so the company is NOT fully excluded.
     // Genuine arm garments (Macom) say "garment", never "compression and support".
+    // 23.12.2026, 2027 dry run: VYGON Nutrisafe2 stopcock and the jejunostomy placement tray
+    // have no enteral position in either edition.
+    &["nutrisafe2", "stopcock"],
+    &["jejunostomy tray"],
     &["compression and support"],
 ];
 
+/// Exclusions that only hold while the MiGeL has no enteral-nutrition block. The
+/// 01.01.2027 edition rebuilds ch. 03.01 (feeding pumps, transnasal tubes, gastrostomy
+/// tubes and buttons with extensions, EnFit / EnLock syringes and adapters, drawing
+/// straws), so from the day it takes effect these rows may match (23.12.2026). The
+/// gate is the XLSX itself: an edition with a `03.01.06` position lifts them.
+const PRE_2027_ENTERAL_EXCLUSIONS: &[&[&str]] = &[
+    // Cedic Compat Buddy extension sets (30.10.2026), Cardinal KANGAROO (19.11.2026).
+    &["feeding tube extension"],
+    &["feeding tube"],
+    // VYGON Nutrisafe2 enteral connectors, sampling straws (09.–10.12.2026).
+    &["nutrisafe2"],
+    // Degania gastrostomy tubes and buttons, Danumed extension sets (18.12.2026).
+    &["gastrostomy"],
+];
+
+/// True if the edition has the enteral-nutrition block of 01.01.2027 (ch. 03.01.06 Gastrosonde).
+fn has_enteral_block(migel_items: &[MigelItem]) -> bool {
+    migel_items.iter().any(|m| m.position_nr.starts_with("03.01.06"))
+}
+
 /// Check if a product is universally excluded from all MiGeL matching.
-fn is_universally_excluded(combined_text: &str) -> bool {
+fn is_universally_excluded(combined_text: &str, migel_items: &[MigelItem]) -> bool {
     for pattern in UNIVERSAL_EXCLUSIONS {
         if pattern.iter().all(|kw| combined_text.contains(kw)) {
+            return true;
+        }
+    }
+    for pattern in PRE_2027_ENTERAL_EXCLUSIONS {
+        if pattern.iter().all(|kw| combined_text.contains(kw)) && !has_enteral_block(migel_items) {
             return true;
         }
     }
@@ -4914,6 +4954,23 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["rapidelast v", "softcompress"], &[], "35.01.07.01.1"),
     (&["softcompress pelotten"], &[], "17.30.15.00.1"),
     (&["softcompress kompressionsplatte"], &[], "17.30.15.00.1"),
+    // 23.12.2026, for the 01.01.2027 edition (positions absent before, so these fall through until then; readings):
+    (&["gastrotube", "danumed"], &[], "03.01.06.00.1"),
+    (&["compat adapter", "cedic"], &[], "03.01.05.04.1"),
+    (&["tubaflex", "vygon"], &["aspiration"], "03.01.04.00.1"),
+    (&["suction catheter", "vygon"], &[], "01.02.10.00.1"),
+    (&["orthokeratolog", "precilens"], &[], "25.01.01.00.1"),
+    (&["enteral feeding tube", "vygon"], &[], "03.01.04.00.1"),
+    (&["nutrisafe2", "feeding tube", "vygon"], &[], "03.01.04.00.1"),
+    (&["xro silicone gastric tube", "vygon"], &[], "03.01.04.00.1"),
+    (&["nutrisafe2", "bottle cap", "vygon"], &[], "03.01.07.09.1"),
+    (&["nutrisafe2", "sampling", "vygon"], &[], "03.01.07.10.1"),
+    (&["nutrisafe2", "adaptor", "vygon"], &[], "03.01.05.06.1"),
+    (&["gastrostomy", "extension set"], &[], "03.01.06.04.1"),
+    (&["gastrostomy feeding tube extension"], &[], "03.01.06.04.1"),
+    (&["low-profile gastrostomy"], &[], "03.01.06.01.1"),
+    (&["gastrostomy replacement tube"], &[], "03.01.06.00.1"),
+    (&["gastrostomy feeding tube"], &[], "03.01.06.00.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
@@ -5399,7 +5456,7 @@ pub fn find_best_migel_match<'a>(
     let it_words = split_words(&it_lower);
 
     // Step 0: Check universal exclusions (interventional/surgical devices)
-    if is_universally_excluded(&combined) {
+    if is_universally_excluded(&combined, migel_items) {
         return None;
     }
 
@@ -5580,7 +5637,27 @@ mod tests {
     /// from a verified run.
     #[test]
     fn golden_set() {
-        let xlsx = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/migel.xlsx");
+        golden_set_against(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/migel.xlsx"), "");
+    }
+
+    /// The same golden set against the pre-published 01.01.2027 edition (23.12.2026),
+    /// so the switch on 01.01.2027 is tested before it happens. Rows whose expected
+    /// code differs in 2027 carry it in `golden_set_2027.tsv` (udiDi-free: keyed by the
+    /// note column), which overrides the main file.
+    #[test]
+    fn golden_set_2027() {
+        golden_set_against(
+            concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/migel_2027.xlsx"),
+            include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/golden_set_2027.tsv")),
+        );
+    }
+
+    fn golden_set_against(xlsx: &str, overrides_2027: &str) {
+        let overrides: std::collections::HashMap<&str, &str> = overrides_2027
+            .lines()
+            .filter(|l| !l.starts_with('#') && !l.trim().is_empty())
+            .filter_map(|l| l.split_once('\t').map(|(note, code)| (note, code)))
+            .collect();
         let items = parse_migel_items(xlsx).expect("parse pinned MiGeL XLSX fixture");
         let index = build_search_index(&items).expect("build search index");
         let tsv = include_str!(concat!(
@@ -5598,6 +5675,7 @@ mod tests {
             assert!(f.len() >= 8, "malformed golden row: {}", line);
             let (de, fr, it, brand, dtype, risk, expected, note) =
                 (f[0], f[1], f[2], f[3], f[4], f[5], f[6], f[7]);
+            let expected = overrides.get(note).copied().unwrap_or(expected);
             total += 1;
 
             // Replicate the company-exclusion gate applied by run_migel/gui

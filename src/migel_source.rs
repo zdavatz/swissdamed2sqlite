@@ -239,7 +239,12 @@ pub fn download_latest(dest: &Path, log: &dyn Fn(&str)) -> Result<MigelSource, B
     match get(&client, BAG_MIGEL_PAGE).map(|b| String::from_utf8_lossy(&b).into_owned()) {
         Ok(html) => {
             let links = xlsx_links(&html);
-            let today: u32 = chrono::Local::now().format("%Y%m%d").to_string().parse().unwrap_or(u32::MAX);
+            // SWISSDAMED_MIGEL_TODAY=YYYYMMDD pretends another day, to dry-run a pre-published
+            // edition before it takes effect (23.12.2026, for the 01.01.2027 switch).
+            let today: u32 = std::env::var("SWISSDAMED_MIGEL_TODAY")
+                .ok()
+                .and_then(|v| v.trim().parse().ok())
+                .unwrap_or_else(|| chrono::Local::now().format("%Y%m%d").to_string().parse().unwrap_or(u32::MAX));
             let newest = links
                 .iter()
                 .filter_map(|u| edition_date(u.rsplit('/').next().unwrap_or(u)))
