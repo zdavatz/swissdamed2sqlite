@@ -3391,6 +3391,9 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["gastrostomy"],
     &["bandagehilfe", "softcompress"],
     &["sleepcompress"],
+    // 23.12.2026: NOBAMED NOBACARE knee / thigh stockings, colour-coded by size = thrombosis
+    // prophylaxis stockings (EMDN M030405), not a ch. 17 Pflichtleistung (the SIGVARIS rule).
+    &["nobacare"],
     &["incontinence cover", "mobilex"],
     &["haltungstrainer"],
     &["saugkompresse", "non-sterile"],
@@ -4905,6 +4908,12 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["nimm lift orthosis", "nimmu"], &[], "22.03.05.00.1"),
     (&["buddy straps", "catell"], &[], "22.06.01.00.1"),
     (&["finger contracture", "catell"], &[], "22.06.03.00.1"),
+    // 23.12.2026: Juzo SoftCompress bandages and foam pads (Softcompress; readings). Width sibling via route_dimension.
+    (&["softcompress kurzzugbinde"], &[], "17.30.01.01.1"),
+    (&["softcompress kompressionsbinde"], &[], "17.30.01.01.1"),
+    (&["rapidelast v", "softcompress"], &[], "35.01.07.01.1"),
+    (&["softcompress pelotten"], &[], "17.30.15.00.1"),
+    (&["softcompress kompressionsplatte"], &[], "17.30.15.00.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
