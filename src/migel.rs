@@ -1223,6 +1223,16 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     // Changzhou Intl. Trade = endoscopy irrigation tubing, CO2 tubes and polyp traps
     // (EMDN K01 / A0701); "VTL/IT-005" landed on the 2027 enteral extension 03.01.05.03.
     "Changzhou Intl. Trade & Enterprises Cooperative Co.,Ltd.",
+    // 23.12.2026 (second run): cervical plates, ophthalmic surgery slings / oval bands,
+    // spinal instruments, endoscopic injection needles, inhaled-NO gas sensors (21.07.02
+    // magnet), mobilisation tables, thermoplastic splinting blanks — whole catalogues.
+    "Cousin Biotech SAS",
+    "France  Chirurgie Instrumentation SAS (FCI S.A.S)",
+    "Jiangsu Kangjin Medical Instrument Co., Ltd.",
+    "Lojer Oy",
+    "Mallinckrodt Manufacturing LLC",
+    "Medtronic Sofamor Danek USA, Inc.",
+    "Orfit Industries NV",
     // 23.12.2026
     "AirLife Finland Oy",
     "Anthogyr",
@@ -3435,6 +3445,15 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["luer", "connector", "coloplast"],
     &["x-flow"],
     &["dorsoxpress verlaengerungs"],
+    // 23.12.2026 (second run): percutaneous nephrostomy puncture sets, hospital dressing /
+    // catheter packs, loose cotton wool, laparoscopy gas tubing, sleep-lab sensor cannulas.
+    &["rocanephro"],
+    &["nephrostomy set", "bs medical tech"],
+    &["sterile packs/sets/kits", "bastos"],
+    &["absorbent cotton", "kingphar"],
+    &["gasinsufflation"],
+    &["peripheral catheter kit"],
+    &["sensor cannula"],
     &["cloth electrodes"],
     &["neutral electrode"],
     &["smartcare"],
@@ -4954,6 +4973,17 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["rapidelast v", "softcompress"], &[], "35.01.07.01.1"),
     (&["softcompress pelotten"], &[], "17.30.15.00.1"),
     (&["softcompress kompressionsplatte"], &[], "17.30.15.00.1"),
+    // 23.12.2026 (second run): Herdegen elbow crutches rode "elbow" onto the elbow orthoses.
+    (&["elbow crutch", "tiki", "herdegen"], &[], "10.01.01.02.1"),
+    (&["elbow crutch", "herdegen"], &[], "10.01.01.00.1"),
+    // Salter demand (dual-lumen) oxygen cannulas -> oxygen-therapy consumables.
+    (&["pediatric. demand nasal cannula", "salter"], &[], "14.10.62.00.1"),
+    (&["demand nasal cannula", "salter"], &[], "14.10.60.00.1"),
+    // TENS device, not its electrode.
+    (&["tens eco", "pierenkemper"], &[], "09.02.01.01.1"),
+    // Cotton-filled / non-adherent absorbent dressings, not superabsorber or honey.
+    (&["sterile cotton filled gauze", "allmed"], &["non-sterile"], "35.01.04.01.1"),
+    (&["absorbent pads", "kingphar"], &[], "35.01.04.01.1"),
     // 23.12.2026, for the 01.01.2027 edition (positions absent before, so these fall through until then; readings):
     (&["gastrotube", "danumed"], &[], "03.01.06.00.1"),
     (&["compat adapter", "cedic"], &[], "03.01.05.04.1"),
