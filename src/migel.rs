@@ -1233,6 +1233,18 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "Mallinckrodt Manufacturing LLC",
     "Medtronic Sofamor Danek USA, Inc.",
     "Orfit Industries NV",
+    // 24.12.2026: spinal implants and instruments (K2M), percutaneous drainage / nephrostomy,
+    // patient lifts and slings (Guldmann), positioning cushions, surgical suction and angiography
+    // kits, blood-draw chairs, ear irrigators, ophthalmic handpieces — whole catalogues.
+    "Argon Medical Devices Inc",
+    "Bärle Kissen Manufaktur GmbH",
+    "K2M, Inc.",
+    "M.A.S. Medical S.r.l.",
+    "MEL Medical GmbH",
+    "Schneider Medizintechnik",
+    "V. Guldmann A/S",
+    "VOG MEDICAL",
+    "Volk Optical Inc.",
     // 23.12.2026
     "AirLife Finland Oy",
     "Anthogyr",
@@ -3454,6 +3466,8 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["gasinsufflation"],
     &["peripheral catheter kit"],
     &["sensor cannula"],
+    // 24.12.2026: medi states neither compression class nor length in the list (arm code otherwise).
+    &["compression stockings", "medi se & co"],
     &["cloth electrodes"],
     &["neutral electrode"],
     &["smartcare"],
@@ -3799,6 +3813,8 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // shoe line "MyGeneration" (12,787 rows filed 12.10., EMDN Y063303,
     // deviceName only) joins LucRo on Spezialschuhe.
     (&["mygeneration", "schein orthop"], &[], "26.01.04.01.1"),
+    // 24.12.2026: Xelero ready-made orthotic shoes; "Steadfast Walker" / "X-GPS Walker" are shoes, not boots.
+    (&["xelero", "instride"], &[], "26.01.04.01.1"),
     // 11.10.2026, maintainer call: Medline "Absorbent dressing(s)_Sterile /
     // _Non-sterile" are folded cotton gauze compresses (EMDN M020102), not
     // superabsorbers (35.05.05.01, where "absorbent" had sent them) ->
@@ -4984,6 +5000,19 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // Cotton-filled / non-adherent absorbent dressings, not superabsorber or honey.
     (&["sterile cotton filled gauze", "allmed"], &["non-sterile"], "35.01.04.01.1"),
     (&["absorbent pads", "kingphar"], &[], "35.01.04.01.1"),
+    // 24.12.2026 (readings): elastomeric single-use pumps -> disposable infusion pump, not the
+    // infusion set. The volume is not stated, so the smallest position is the default.
+    (&["autoselector", "ace medical"], &[], "03.06.02.04.1"),
+    (&["elastomeric infusion pump", "ace medical"], &[], "03.06.02.01.1"),
+    // Manfred Sauer urine bags: Funktions-/Bettbeutel = bed bags, all others leg bags with drain.
+    (&["funktionsbeutel", "urinbeutel steril", "manfred sauer"], &[], "15.15.04.00.1"),
+    (&["funktionsbeutel", "manfred sauer"], &[], "15.15.03.00.1"),
+    (&["bettbeutel", "manfred sauer"], &[], "15.15.03.00.1"),
+    (&["urinbeutel steril", "manfred sauer"], &[], "15.14.05.00.1"),
+    (&["beutel", "urinbeutel", "manfred sauer"], &["verlaengerungsschlauch"], "15.14.03.00.1"),
+    (&["ortho aequi", "nea international"], &[], "22.02.01.00.1"),
+    (&["absorbent bed pads", "ontex"], &[], "15.01.03.00.1"),
+    (&["wound plaster", "sailaisi"], &[], "35.01.10.10.1"),
     // 23.12.2026, for the 01.01.2027 edition (positions absent before, so these fall through until then; readings):
     (&["gastrotube", "danumed"], &[], "03.01.06.00.1"),
     (&["compat adapter", "cedic"], &[], "03.01.05.04.1"),
