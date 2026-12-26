@@ -1,0 +1,148 @@
+//! Rules on the details DB for registrants whose list rows do not name the
+//! product (26.12.2026). DJO files "DONJOY PLAYMAKER II" for braces, strap kits
+//! and hinge parts alike; only `additionalDescription` tells them apart, and
+//! the list endpoint the matcher runs on does not carry it.
+//!
+//! The rules live in `detail_rules.txt`. The result has the shape of the
+//! SIGVARIS overrides (code, or `None` = never a match) and is consulted at the
+//! same place, before the pins. Rows without details yet (filed today) fall
+//! through to the normal matcher and are seen here from the next run on.
+
+use std::collections::HashMap;
+
+const RULES: &str = include_str!("detail_rules.txt");
+
+struct Rule {
+    company: &'static str,
+    code: Option<&'static str>,
+    tokens: Vec<&'static str>,
+}
+
+fn rules() -> Vec<Rule> {
+    RULES
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .filter_map(|l| {
+            let mut p = l.splitn(3, ';');
+            let (company, code, tokens) = (p.next()?, p.next()?, p.next()?);
+            Some(Rule {
+                company,
+                code: (code != "-").then_some(code),
+                tokens: tokens.split('|').map(|t| t.trim_end_matches('\r')).collect(),
+            })
+        })
+        .collect()
+}
+
+/// `Some(Some(code))` = pinned, `Some(None)` = never a match, `None` = no rule.
+fn decide(
+    rules: &[Rule],
+    company: &str,
+    emdn: &str,
+    model: &str,
+    description: &str,
+) -> Option<Option<&'static str>> {
+    let desc = description.trim().to_lowercase();
+    let all = format!("{} / {} / {}", emdn.to_lowercase(), model.trim().to_lowercase(), desc);
+    rules
+        .iter()
+        .filter(|r| r.company == company)
+        .find(|r| {
+            r.tokens.iter().any(|t| match (t.strip_prefix('^'), t.strip_prefix('@')) {
+                (Some(p), _) => desc.starts_with(p),
+                (_, Some(p)) => desc.contains(p),
+                _ => all.contains(t),
+            })
+        })
+        .map(|r| r.code)
+}
+
+/// Decisions per udiDiCode for every company named in the rules. Best-effort:
+/// empty when there is no details DB.
+pub fn load(db_dir: &std::path::Path) -> HashMap<String, Option<String>> {
+    let mut out = HashMap::new();
+    let Some(path) = crate::details::find_latest_db(db_dir) else {
+        return out;
+    };
+    let Ok(conn) = rusqlite::Connection::open_with_flags(
+        &path,
+        rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
+    ) else {
+        return out;
+    };
+    let rules = rules();
+    let mut companies: Vec<&str> = rules.iter().map(|r| r.company).collect();
+    companies.sort_unstable();
+    companies.dedup();
+    for company in companies {
+        let Ok(mut stmt) = conn.prepare(
+            "SELECT udiDiCode, COALESCE(emdnCode,''), COALESCE(json_extract(rawJson,'$.basicUdi.modelName'),''), \
+             COALESCE(additionalDescription,'') FROM udi_details WHERE companyName = ?1",
+        ) else {
+            continue;
+        };
+        let Ok(rows) = stmt.query_map([company], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, String>(2)?,
+                r.get::<_, String>(3)?,
+            ))
+        }) else {
+            continue;
+        };
+        for (udi, emdn, model, desc) in rows.flatten() {
+            if let Some(d) = decide(&rules, company, &emdn, &model, &desc) {
+                out.insert(udi, d.map(str::to_string));
+            }
+        }
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rules_are_well_formed() {
+        let r = rules();
+        let lines = RULES.lines().filter(|l| !l.is_empty() && !l.starts_with('#')).count();
+        assert_eq!(r.len(), lines);
+        for x in &r {
+            assert!(x.tokens.iter().all(|t| t.len() > 2), "empty token in {:?}", x.tokens);
+            assert!(x.tokens.iter().all(|t| *t == t.to_lowercase()), "upper case in {:?}", x.tokens);
+        }
+        // Every position exists in the pinned MiGeL edition.
+        let items = crate::migel::parse_migel_items("tests/fixtures/migel.xlsx").unwrap();
+        for c in r.iter().filter_map(|x| x.code) {
+            assert!(items.iter().any(|m| m.position_nr == c), "no position {c}");
+        }
+    }
+
+    #[test]
+    fn djo_products_and_spare_parts() {
+        let r = rules();
+        let d = |e: &str, m: &str, t: &str| decide(&r, "DJO, LLC", e, m, t);
+        let pin = |c: &'static str| Some(Some(c));
+        let none = Some(None);
+        // same model, brace vs. spare part
+        assert_eq!(d("Y061209", "DONJOY PLAYMAKER II", "SPL,DRTX PLAYMAKER DONUT POP"), pin("22.04.01.00.1"));
+        assert_eq!(d("Y061209", "DONJOY PLAYMAKER II", "DROPLOCK HINGE KIT"), none);
+        assert_eq!(d("Y061209", "DONJOY OA NANO, 4TITUDE OA NANO, OA ADJUSTER", "OA NANO, MEDIAL, RT, L"), pin("22.04.02.00.1"));
+        assert_eq!(d("Y061280", "DONJOY OA NANO, 4TITUDE OA NANO, OA ADJUSTER", "KIT, LINER REPLACEMENT, OA NANO, LAT"), none);
+        assert_eq!(d("Y061280", "DONJOY ROTULAX", "ROTULAX KNEE, SIZE 1"), pin("22.04.01.00.1"));
+        assert_eq!(d("Y061280", "DONJOY 4-TITUDE", "STRAP TAB WIRE,7,L"), none);
+        assert_eq!(d("Y060621", "DONJOY ULTRASLING III", "ULTRASLING III, AB, BLK, S"), pin("22.09.03.00.1"));
+        assert_eq!(d("Y060621", "DONJOY ULTRASLING III", "SLING ASSY,LARGE"), none);
+        // the model names another product
+        assert_eq!(d("Y06120601", "DONJOY ACHILLOFORCE AIR", "Aircast Airfree Size S Right"), pin("22.02.01.00.1"));
+        assert_eq!(d("Y060308", "PROCARE PREMIUM PANEL ELASTIC BINDER", "UNIVERSAL RIB BELT / MALE"), pin("05.13.02.00.1"));
+        assert_eq!(d("Y060308", "PROCARE PREMIUM PANEL ELASTIC BINDER", "12\" ABDOMINAL BINDER,L"), pin("05.11.10.00.1"));
+        // French compression classes are not the MiGeL classes
+        assert_eq!(d("M030405", "AIRCAST VEINAX", "KNEE MICROFIBRE - CLASS 2 LONG - BEIGE - SZ 1"), none);
+        // no rule: normal matcher; other companies are untouched
+        assert_eq!(d("Y063303", "DR. COMFORT RUTH", "Ruth Black 9.5 XW"), None);
+        assert_eq!(decide(&r, "Other", "Y061209", "DONJOY PLAYMAKER II", "PLAYMAKER, L"), None);
+    }
+}

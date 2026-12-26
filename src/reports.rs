@@ -170,6 +170,9 @@ pub fn run_migel(args: &Args) -> Result<(), Box<dyn std::error::Error>> {
         .find(|m| m.position_nr == crate::details::LIMB_PROSTHESIS_MIGEL_CODE);
     eprintln!("EMDN limb-prosthesis layer: {} udiDis", prosthesis_udis.len());
 
+    let detail_rules = crate::detail_rules::load(&db_dir);
+    eprintln!("Detail rules: {} udiDis", detail_rules.len());
+
     let override_hits = std::sync::atomic::AtomicUsize::new(0);
     let override_skips = std::sync::atomic::AtomicUsize::new(0);
 
@@ -210,6 +213,19 @@ pub fn run_migel(args: &Args) -> Result<(), Box<dyn std::error::Error>> {
                 .and_then(|i| row.get(i))
                 .map(String::as_str)
                 .unwrap_or("");
+
+            // 0b. Rules on the details DB (src/detail_rules.rs, 26.12.2026)
+            if let Some(decision) = idx_gtin
+                .and_then(|gi| row.get(gi))
+                .and_then(|g| detail_rules.get(g))
+            {
+                let item = migel_by_pos.get(decision.as_deref()?)?;
+                let mut matched_row = row.clone();
+                matched_row.push(item.position_nr.clone());
+                matched_row.push(item.bezeichnung.clone());
+                matched_row.push(item.limitation.clone());
+                return Some(matched_row);
+            }
 
             // 1. Override lookup by GTIN — takes precedence over heuristic matcher
             if let Some(gi) = idx_gtin {

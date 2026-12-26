@@ -706,6 +706,7 @@ fn run_migel_pipeline(tx: mpsc::Sender<WorkerMsg>, ctx: egui::Context) {
         .iter()
         .find(|m| m.position_nr == crate::details::LIMB_PROSTHESIS_MIGEL_CODE);
     eprintln!("EMDN limb-prosthesis layer: {} udiDis", prosthesis_udis.len());
+    let detail_rules = crate::detail_rules::load(&crate::app_data_dir().join("db"));
 
     use rayon::prelude::*;
     let matched_rows: Vec<Vec<String>> = rows
@@ -733,6 +734,20 @@ fn run_migel_pipeline(tx: mpsc::Sender<WorkerMsg>, ctx: egui::Context) {
                         return None;
                     }
                 }
+            }
+
+            // 0b. Rules on the details DB (src/detail_rules.rs, 26.12.2026)
+            if let Some(decision) = idx_gtin
+                .and_then(|gi| row.get(gi))
+                .and_then(|g| detail_rules.get(g))
+            {
+                let code = decision.as_deref()?;
+                let item = migel_items.iter().find(|m| m.position_nr == code)?;
+                let mut matched_row = row.clone();
+                matched_row.push(item.position_nr.clone());
+                matched_row.push(item.bezeichnung.clone());
+                matched_row.push(item.limitation.clone());
+                return Some(matched_row);
             }
 
             // Structured metadata for the IVD/Class-III hard gate inside

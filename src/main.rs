@@ -5,6 +5,7 @@ pub mod data;
 pub mod details;
 pub mod diff;
 pub mod download;
+mod detail_rules;
 mod error_report;
 pub mod export;
 pub mod gdrive;

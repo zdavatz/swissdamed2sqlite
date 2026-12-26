@@ -1,0 +1,71 @@
+# Rules on the details DB (additionalDescription), read by src/detail_rules.rs.
+# company;MiGeL position or - (never a match);tokens, | = any of
+# Text: "<emdn> / <modelName> / <additionalDescription>", lower case.
+# ^token = description starts with it, @token = description contains it,
+# bare token = anywhere (EMDN, model, description). First match wins; no rule = normal matcher.
+
+# --- DJO, LLC: spare parts, liners, straps
+DJO, LLC;-;^kit|^repl|^rep |@replacement|@replcmnt|@rplacmnt|@rplcmnt|@retrofit|@strap kit|@strap exten|@extension strap|@liner|@lnr|@bt lnr|@undersleeve|@cover|^assy|^sling assy|@pinch g|@condyle pad|^strap |^strap,|^std strap|@hinge kit|@lock kit|^staxx straps|@stop kit|^die cut|^scrw|^pad,|@attach|@pad set|@padding|@inserts|@bridge wing|^exos form ii wing|@anterior panel|@posterior t9|@lateral supports|@suspension sleeve|^donning aid|^pre-vent|^walker wrap|^ankle walker wrap|@diabetic shoe insole|^enfile|^shoulder cradle|^donjoy shoulder straps|@massaging back pad|@hypogastric|@hot/cold|@mesh bag|@impct guard|@impact guard
+# --- French classes: class 2 = 15-20 mmHg, class 3 = 20-36 mmHg; MiGeL ch. 17 starts at 23-32 mmHg
+DJO, LLC;17.12.01.01.1;^stockings applicator
+DJO, LLC;-;m030405 / aircast veinax
+# --- filed under the accessory EMDN, but complete products
+DJO, LLC;22.04.01.00.1;^renegade|^rotulax
+DJO, LLC;22.04.02.00.1;^4titude, oa nano
+DJO, LLC;22.03.05.00.1;^posterior leaf splint
+DJO, LLC;-;y061280|y060680|y060380
+# --- knee
+DJO, LLC;22.04.02.00.1;^oa nano|^oa adjuster|^roam oa|^oa fullforce|^clima-flex oa|^oa go|^oa lite|^oa reaction|^genouillere articulee reglable|^support everest
+DJO, LLC;22.04.01.00.1;^4-titude|^4titude|^dj armor action|^donjoy armor action|^armor|^spl,armor|^fullforce|^nx legnd|^roam brace|^acl everyday|^pmkr|@playmaker|@hng kn|@hng,kn|@hng knee|^stabilax|^hinged tru-pull|^hingd tru-pull|^hngd tru-pul|^knee ranger ii|^action hinged|^action hngd
+DJO, LLC;05.04.13.00.1;^tru-pull lite|^dual-pull|^lateral j patella|^strapping elastic knee|^bionic drytex knee
+DJO, LLC;22.04.10.00.1;^surround patella strap|webtech patella strap
+DJO, LLC;05.04.13.00.1;webtech patella,
+DJO, LLC;05.04.12.00.1;^genuforce|^oem genuforce|^patelax
+DJO, LLC;05.04.10.00.1;^genulax
+DJO, LLC;22.04.03.00.1;^knee immo at4
+DJO, LLC;22.04.04.00.1;@trom advance|@x-act rom lite
+# --- ankle and foot
+DJO, LLC;22.02.01.00.1;^airfree|^aircast airfree|^airgo|^airpro|^airsport|^air-stirrup|^retail air stirrup|^sport-stirrup|^ankle brace, pediatric|^actylight|^donjoy fusio|^fusiolight
+DJO, LLC;22.02.10.00.1;^aircast actyfoot
+DJO, LLC;22.02.04.00.1;^airselect|^maxtrax 2.0|^minitrax|^nextep contour|^xceltrax
+DJO, LLC;22.02.02.00.1;^velocity|^stabilizing pro|^stabilizing speed pro
+DJO, LLC;05.02.14.00.1;^malleoforce plus|^airheel w/ stab|^airheel, w/stab
+DJO, LLC;05.02.12.00.1;^malleoforce|^oem malleoforce
+DJO, LLC;05.02.10.00.1;^malolax ankle
+DJO, LLC;05.02.20.00.1;^airheel, |^achilax|^achilloforce
+DJO, LLC;22.03.05.00.1;^aircast podalib
+DJO, LLC;22.03.01.00.1;^dorsal night splint|^plantar fasciitis night|^pro night splint|^prowedge night|^podous boot
+DJO, LLC;22.01.02.00.1;^actytoe bunion hinged|^halguday
+DJO, LLC;22.01.01.00.1;^actytoe night|^halgunight
+DJO, LLC;05.01.01.00.1;^actytoe lift|^halgustrap
+DJO, LLC;26.01.04.02.1;^podaheel|^podalux|^podapro|^darco slimline|^squared toe|^sq. toe|^post op shoe, male
+DJO, LLC;26.01.04.01.1;^annie x
+# --- hand and finger
+DJO, LLC;22.07.03.00.1;^extended shrt thmb|^short thumb spica|^lng thmb spica|^long thumb spica|^donjoy® immoform|^donjoy® boxerform|^digiform+|@digiform+ 2.0|mason allen splint
+DJO, LLC;22.07.01.00.1;^rhiza|^thumb spica|^thumb-o-prene|^universal thumb-o-prene|^procare thumb splint|^thumb splint 7|^comfortform wrist/thumb|respiform|^manuforce|^oem manuforce|^manuform wrist|^carpaform|ergoform|polyform|shortform|^duoform wrist|^quick fit w
+DJO, LLC;05.07.11.00.1;^manulax
+DJO, LLC;-;@finger strips|"finger strips|@fngr strip|@fngr strp|^attelle de doigt alum
+DJO, LLC;22.06.03.00.1;^digiform finger|procare finger protectors
+# --- elbow
+DJO, LLC;22.08.06.00.1;^epiforce strong|^surround tennis elbow|^pneumatic armband|y060615 / aircast pneumatic armband
+DJO, LLC;05.08.07.00.1;^epiforce|^oem epiforce
+DJO, LLC;05.08.05.00.1;^condilax|compex trizone arm
+DJO, LLC;22.08.04.00.1;^elbow ranger
+# --- shoulder and upper arm
+DJO, LLC;22.09.03.00.1;^ultrasling|^nx ultrasling|^psa-2
+DJO, LLC;22.09.01.00.1;^immo sling and swathe|^immoscap|^donjoy psi plus|^premium shldr immob|^gilet de contention|^echarpe de contention|^sangle cromax|^shlder immob
+DJO, LLC;23.24.01.00.1;^humeral stabilization|^humeral cuff|^over-the-shldr humeral
+# --- neck
+DJO, LLC;22.12.02.00.1;^calif trach|^c3-collier|^donjoy c2+|^transitional 172|^xtend 174
+DJO, LLC;22.12.01.00.1;^c1 anatomical|^c2 anatomical|^c1 collier|^c2 collier|^adams collar|collier anatomique
+# --- trunk
+DJO, LLC;22.11.01.00.1;^isoform™, sio|^exos form ii 621|^exos® form™ ii 623|^donjoy si belt|^lumboforce sacro
+DJO, LLC;22.15.01.00.1;^isoform™, l|^exos form ii 626|^exos form ii 627|^exos form ii 631|^exos form ii 637|^donjoy dorsostrap
+DJO, LLC;05.14.05.00.1;mybabystrap|^maternity belt
+DJO, LLC;05.13.02.00.1;@rib belt
+DJO, LLC;22.14.01.00.1;^immostrap
+DJO, LLC;05.14.02.00.1;@back pelotte|@foam inse|@support with insert
+DJO, LLC;05.14.01.00.1;^actistrap|^conforstrap|^airstrap|^duostrap|^bodystrap|^porostrap|^powerstrap|^lombostrap|^donjoy lumbostrap|^donjoy discostrap|^dynastrap|^ladystrap|^lumboforce|^skinstrap|^elastic back wrap|bionic back wrap|^comfortform back|^comfort form back|@sacro lum|@sacro-lumb|^sac lum
+DJO, LLC;05.11.10.00.1;^abdostrap|^bellystrap|procare premium panel elastic binder
+# --- TENS electrodes
+DJO, LLC;09.02.01.02.1;n010201 / chattanooga dura
