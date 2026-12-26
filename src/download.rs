@@ -23,7 +23,11 @@ pub const DEFAULT_LIST_THREADS: usize = 16;
 
 /// Attempts per list page before the whole download is given up. A missing page
 /// would look like 50 delisted products, so there is no "skip and carry on".
-const PAGE_ATTEMPTS: u32 = 5;
+const PAGE_ATTEMPTS: u32 = 8;
+
+/// Per list page. The client default of 30 s is too short for deep pages, which
+/// the server answers ever more slowly under parallel load.
+const PAGE_TIMEOUT: Duration = Duration::from_secs(120);
 
 /// `--reuse-list` refuses a saved list older than this: `update_details` treats
 /// everything missing from the list as delisted.
@@ -215,7 +219,7 @@ fn fetch_page(
             return Err(format!("{} (page {}, attempt {})", error, page, attempt));
         }
         eprintln!("[{}]   page {}: {}, retrying", label, page, error);
-        std::thread::sleep(Duration::from_secs(1 << attempt));
+        std::thread::sleep(Duration::from_secs((1u64 << attempt).min(30)));
         attempt += 1;
     }
 }
@@ -227,11 +231,15 @@ fn request_page(
 ) -> Result<Vec<Value>, (String, bool)> {
     let resp = client
         .post(url)
+        .timeout(PAGE_TIMEOUT)
         .header("Accept", "application/json, text/plain, */*")
         .header("Content-Type", "application/json")
         .body("{}")
         .send()
-        .map_err(|e| (format!("request error: {}", e), true))?;
+        .map_err(|e| {
+            let kind = if e.is_timeout() { "timeout" } else { "request error" };
+            (format!("{}: {}", kind, e), true)
+        })?;
     let status = resp.status();
     if !status.is_success() {
         let retry = status.is_server_error() || status.as_u16() == 429;
