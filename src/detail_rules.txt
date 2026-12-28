@@ -69,3 +69,5 @@ DJO, LLC;05.14.01.00.1;^actistrap|^conforstrap|^airstrap|^duostrap|^bodystrap|^p
 DJO, LLC;05.11.10.00.1;^abdostrap|^bellystrap|procare premium panel elastic binder
 # --- TENS electrodes
 DJO, LLC;09.02.01.02.1;n010201 / chattanooga dura
+# --- Yuwell adaptive servo-ventilators: the list row names the whole PAP family, only the description the model
+Suzhou Yuyue Medical Technology Co., Ltd.;14.11.03.00.2;@asv

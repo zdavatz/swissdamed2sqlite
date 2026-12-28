@@ -258,6 +258,12 @@ const STOP_WORDS: &[&str] = &[
 /// (CLI) and src/gui.rs (GUI) — single source of truth, exact-string matching on
 /// `companyName`.
 pub const EXCLUDED_COMPANIES: &[&str] = &[
+    // 28.12.2026: reusable surgical instruments, bone plates and spinal cages ("cervical" -> 22.12.01).
+    "Medicon Eg",
+    // 28.12.2026: MR8 neurosurgery drill bits ("Transnasal Tool" -> 03.01.01).
+    "Medtronic Powered Surgical Solutions",
+    // 28.12.2026: lens-care solutions, enzymatic detergents and eye drops only, no lenses.
+    "DISOP S.A.",
     "Varian Medical Systems Inc",
     "Varian Medical Systems Inc.",
     "Sunstar Europe SA",
@@ -3708,6 +3714,14 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["nutrisafe2", "stopcock"],
     &["jejunostomy tray"],
     &["compression and support"],
+    // 28.12.2026: Riester metpak pressure infusors -> the 99.30.06.02 watch code.
+    &["pressure infusion device"],
+    // Patient-transfer roll boards -> 03.07.09.20 (the transfer homonym again).
+    &["rollboard"],
+    // Emodial dialysis: catheter shower pouch and fistula clip strip, no MiGeL position.
+    &["exit pocket", "emodial"],
+    &["exit-pocket", "emodial"],
+    &["diafix", "emodial"],
 ];
 
 /// Exclusions that only hold while the MiGeL has no enteral-nutrition block. The
@@ -5269,6 +5283,20 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["low-profile gastrostomy"], &[], "03.01.06.01.1"),
     (&["gastrostomy replacement tube"], &[], "03.01.06.00.1"),
     (&["gastrostomy feeding tube"], &[], "03.01.06.00.1"),
+    // 28.12.2026: forni-flac urine bags (Changshu Taining) had scored to 03.07.02.04 Rueckschlagventil
+    // or lost sterile / bed vs. leg. Readings: 750 ml and Bein = leg bag, 1500 / 2000 ml = bed bag.
+    (&["panda", "changshu taining"], &[], "15.14.05.00.1"),
+    (&["bein-urinbeutel", "changshu taining"], &["unsteril"], "15.14.05.00.1"),
+    (&["bein-urinbeutel", "changshu taining"], &[], "15.14.03.00.1"),
+    (&["750 ml", "changshu taining"], &["unsteril"], "15.14.05.00.1"),
+    (&["750 ml", "changshu taining"], &[], "15.14.03.00.1"),
+    (&["urinbeutel", "changshu taining"], &["unsteril", "konnektor"], "15.15.04.00.1"),
+    (&["urinbeutel", "ablauf", "changshu taining"], &["konnektor"], "15.15.03.00.1"),
+    (&["urinbeutel", "auslauf", "changshu taining"], &["konnektor"], "15.15.03.00.1"),
+    (&["urinbeutel", "changshu taining"], &["konnektor"], "15.15.01.00.1"),
+    (&["stack finger splint", "1m4"], &[], "22.06.03.00.1"),
+    // Non-sterile knitted gauze compresses off the sterile Schlitzkompressen set; width via route_dimension.
+    (&["strickkompressen", "unsteril", "medical gaze"], &[], "35.01.01.20.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
