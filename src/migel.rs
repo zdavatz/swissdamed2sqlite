@@ -5468,6 +5468,14 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["^universal elastic rib belt", "oessur"], &[], "05.13.02.00.1"),
     (&["^formfit® pro back", "oessur"], &[], "05.14.02.00.1"),
     (&["^formfit® back vs", "oessur"], &[], "05.14.01.00.1"),
+    // Prosthesis covers, cosmeses and stump socks filed outside the limb-prosthesis EMDN (maintainer, 29.12.2026).
+    (&["foot cover", "oessur"], &[], "24.03.01.00.1"),
+    (&["calf cosmesis", "oessur"], &[], "24.03.01.00.1"),
+    (&["cosmetic foam", "oessur"], &[], "24.03.01.00.1"),
+    (&["shin fairing", "oessur"], &[], "24.03.01.00.1"),
+    (&["shin foam", "oessur"], &[], "24.03.01.00.1"),
+    (&["junior shin ferrule", "oessur"], &[], "24.03.01.00.1"),
+    (&["relax night care", "oessur"], &[], "24.03.01.00.1"),
     // --- 29.12.2026: CIZETA MEDICALI France, serial orthoses; the model name carries the family.
     (&["a2t", "cizeta medicali france"], &[], "22.02.02.00.1"),
     (&["cistab", "cizeta medicali france"], &[], "22.02.01.00.1"),
