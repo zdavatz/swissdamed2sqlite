@@ -5446,7 +5446,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["^protect.4 oa", "medi se & co"], &[], "22.04.02.00.1"),
     (&["^protect.4 evo", "medi se & co"], &[], "22.04.01.00.1"),
     (&["^m.4", "medi se & co"], &[], "22.04.01.00.1"),
-    (&["^collamed", "medi se & co"], &[], "22.04.01.00.1"),
+    (&["^collamed", "medi se & co"], &[], "22.04.02.00.1"),
     (&["^stabimed", "medi se & co"], &[], "22.04.01.00.1"),
     (&["^medi rom", "medi se & co"], &["walker"], "22.04.04.00.1"),
     (&["^medi classic", "medi se & co"], &[], "22.04.03.00.1"),
