@@ -181,4 +181,14 @@ mod tests {
         assert_eq!(d("S&S Med Co.,Ltd.", fixed, "X80", "", "X80"), large);
         assert_eq!(d("S&S Med Co.,Ltd.", fixed, "L50", "", "L50"), None);
     }
+
+    #[test]
+    fn zhende_film_and_fleece_dressings() {
+        let r = rules();
+        let d = |e: &str, n: &str| decide(&r, "Zhende Medical Co Ltd", e, "", "", n);
+        assert_eq!(d("M04010102", "719005"), Some(Some("35.05.10.01.1")));
+        assert_eq!(d("M04010101", "718005"), Some(Some("35.01.10.10.1")));
+        assert_eq!(d("M04010101", "SSDN1010A"), None);
+        assert_eq!(d("M04010101", "4457"), None);
+    }
 }

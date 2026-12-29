@@ -94,3 +94,6 @@ S&S Med Co.,Ltd.;03.06.02.04.1;a05010102|a05010201|a05010202
 S&S Med Co.,Ltd.;03.06.02.02.1;a05010101 / i|a05010101 / x
 # on-body injector, 20 ml
 Enable Injections Inc;03.06.02.01.1;=30129987
+# --- Zhende sterile wound dressings (29.12.2026): FIWA film and fleece dressings share one name, only EMDN / article number tell them apart
+Zhende Medical Co Ltd;35.05.10.01.1;m04010102
+Zhende Medical Co Ltd;35.01.10.10.1;=718|=msce|=4762|=4764|=4768

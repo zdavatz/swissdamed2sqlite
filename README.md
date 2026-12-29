@@ -268,7 +268,7 @@ The nested `udiDis` array from the UDI API is flattened: each UDI DI entry becom
 
 ### MiGeL Matching Results
 
-![MiGeL Matching Stats](png/swissdamed_migel_stats_18h08.29.12.2026.png)
+![MiGeL Matching Stats](png/swissdamed_migel_stats_18h21.29.12.2026.png)
 
 ### Triage Status Sheet
 

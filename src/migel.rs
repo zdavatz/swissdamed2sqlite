@@ -3977,6 +3977,23 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["back brace", "djo, llc"], &[], "22.15.01.00.1"),
     (&["donjoy tlso", "djo, llc"], &[], "22.15.01.00.1"),
     // 25.12.2026 EFAMED (Turkish serial supports): specific names first, then the group deviceName as fallback.
+    // Efamed trunk corsets (29.12.2026): read from the product names, no product pages found.
+    (&["pectus carinatum", "efamed"], &[], "22.13.01.00.1"),
+    (&["chest corset with steel", "efamed"], &[], "22.13.01.00.1"),
+    (&["chest corset", "efamed"], &[], "05.13.02.00.1"),
+    (&["chest bandage", "efamed"], &[], "05.13.02.00.1"),
+    (&["hyperextension corset", "efamed"], &[], "22.13.02.00.1"),
+    (&["t.l.s.o corset", "efamed"], &[], "22.15.01.00.1"),
+    (&["spinomed", "efamed"], &[], "22.15.01.00.1"),
+    (&["dorsolomber", "efamed"], &[], "22.15.01.00.1"),
+    (&["dorselum", "efamed"], &[], "22.15.01.00.1"),
+    (&["lumbostad corset with steel", "efamed"], &[], "22.14.01.00.1"),
+    (&["lumbosacral corset with", "efamed"], &[], "22.14.01.00.1"),
+    (&["lumbostad", "efamed"], &[], "05.14.01.00.1"),
+    (&["lumbosacral corset", "efamed"], &[], "05.14.01.00.1"),
+    (&["woolen corset", "efamed"], &[], "05.14.01.00.1"),
+    (&["wool corset", "efamed"], &[], "05.14.01.00.1"),
+    (&["camel fur corset", "efamed"], &[], "05.14.01.00.1"),
     (&["steel hinged", "efamed"], &[], "22.04.01.00.1"),
     (&["hinged knee", "efamed"], &[], "22.04.01.00.1"),
     (&["fonctional knee", "efamed"], &[], "22.04.01.00.1"),
@@ -5610,7 +5627,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["lifevest wearable defibrillator"], &[], "09.03.01.00.2"),
     // Zhende island dressings off the Superabsorber (the OneMed precedent of 08.12.).
     (&["absorbent adhesive dressing", "zhende"], &[], "35.01.10.10.1"),
-    (&["transparent film dressing with absorbent pad", "zhende"], &[], "35.01.10.10.1"),
+    (&["transparent film dressing with absorbent pad", "zhende"], &[], "35.05.10.01.1"),
     // Fabrifoam finger strap (the Catell Buddy Strap precedent).
     (&["finger strap", "fabrifoam"], &[], "22.06.01.00.1"),
 ];
