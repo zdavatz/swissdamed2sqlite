@@ -3200,6 +3200,8 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // REH4MAT modular wheelchair posture systems (EMDN Y180939) -> 23.21.01.
     &["cervical scraper"],
     &["cytology brush"],
+    // CIZETA France Veinalgic: adjustable wraps after sclerotherapy, no position (maintainer, 29.12.2026).
+    &["veinalgic"],
     &["latex finger cot"],
     &["posturale kompressionsorthese"],
     // 21.10.2026: paraffin heat packs -> 23.25.01 Schulter-Orthesen (bare
