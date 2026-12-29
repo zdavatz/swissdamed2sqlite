@@ -41,17 +41,25 @@ fn decide(
     emdn: &str,
     model: &str,
     description: &str,
+    reference: &str,
 ) -> Option<Option<&'static str>> {
     let desc = description.trim().to_lowercase();
+    let reference = reference.trim().to_lowercase();
     let all = format!("{} / {} / {}", emdn.to_lowercase(), model.trim().to_lowercase(), desc);
     rules
         .iter()
         .filter(|r| r.company == company)
         .find(|r| {
-            r.tokens.iter().any(|t| match (t.strip_prefix('^'), t.strip_prefix('@')) {
-                (Some(p), _) => desc.starts_with(p),
-                (_, Some(p)) => desc.contains(p),
-                _ => all.contains(t),
+            r.tokens.iter().any(|t| {
+                if let Some(p) = t.strip_prefix('^') {
+                    desc.starts_with(p)
+                } else if let Some(p) = t.strip_prefix('@') {
+                    desc.contains(p)
+                } else if let Some(p) = t.strip_prefix('=') {
+                    reference.starts_with(p)
+                } else {
+                    all.contains(t)
+                }
             })
         })
         .map(|r| r.code)
@@ -77,7 +85,8 @@ pub fn load(db_dir: &std::path::Path) -> HashMap<String, Option<String>> {
     for company in companies {
         let Ok(mut stmt) = conn.prepare(
             "SELECT udiDiCode, COALESCE(emdnCode,''), COALESCE(json_extract(rawJson,'$.basicUdi.modelName'),''), \
-             COALESCE(additionalDescription,'') FROM udi_details WHERE companyName = ?1",
+             COALESCE(additionalDescription,''), \
+             COALESCE(json_extract(rawJson,'$.udiDi.referenceNumber'),'') FROM udi_details WHERE companyName = ?1",
         ) else {
             continue;
         };
@@ -87,12 +96,13 @@ pub fn load(db_dir: &std::path::Path) -> HashMap<String, Option<String>> {
                 r.get::<_, String>(1)?,
                 r.get::<_, String>(2)?,
                 r.get::<_, String>(3)?,
+                r.get::<_, String>(4)?,
             ))
         }) else {
             continue;
         };
-        for (udi, emdn, model, desc) in rows.flatten() {
-            if let Some(d) = decide(&rules, company, &emdn, &model, &desc) {
+        for (udi, emdn, model, desc, reference) in rows.flatten() {
+            if let Some(d) = decide(&rules, company, &emdn, &model, &desc, &reference) {
                 out.insert(udi, d.map(str::to_string));
             }
         }
@@ -123,7 +133,7 @@ mod tests {
     #[test]
     fn djo_products_and_spare_parts() {
         let r = rules();
-        let d = |e: &str, m: &str, t: &str| decide(&r, "DJO, LLC", e, m, t);
+        let d = |e: &str, m: &str, t: &str| decide(&r, "DJO, LLC", e, m, t, "");
         let pin = |c: &'static str| Some(Some(c));
         let none = Some(None);
         // same model, brace vs. spare part
@@ -143,6 +153,32 @@ mod tests {
         assert_eq!(d("M030405", "AIRCAST VEINAX", "KNEE MICROFIBRE - CLASS 2 LONG - BEIGE - SZ 1"), none);
         // no rule: normal matcher; other companies are untouched
         assert_eq!(d("Y063303", "DR. COMFORT RUTH", "Ruth Black 9.5 XW"), None);
-        assert_eq!(decide(&r, "Other", "Y061209", "DONJOY PLAYMAKER II", "PLAYMAKER, L"), None);
+        assert_eq!(decide(&r, "Other", "Y061209", "DONJOY PLAYMAKER II", "PLAYMAKER, L", ""), None);
+    }
+
+    #[test]
+    fn elastomeric_pumps_by_volume() {
+        let r = rules();
+        let d = |c: &str, e: &str, m: &str, t: &str, n: &str| decide(&r, c, e, m, t, n);
+        let (small, large, variable) =
+            (Some(Some("03.06.02.01.1")), Some(Some("03.06.02.02.1")), Some(Some("03.06.02.04.1")));
+        let fixed = "A05010101";
+        assert_eq!(d("Adria Med S.r.l.", fixed, "EASYFLOW", "", "LF0200"), small);
+        assert_eq!(d("Adria Med S.r.l.", fixed, "EASYFLOW", "", "BM004"), large);
+        assert_eq!(d("ADRIA MED S.r.l", fixed, "", "", "AMF0050R"), small);
+        assert_eq!(d("ADRIA MED S.r.l", fixed, "", "", "ABF0050R"), large);
+        let bb = "B. Braun Melsungen AG";
+        assert_eq!(d(bb, fixed, "", "EASYPUMP II ST 100-1-S", "1"), small);
+        assert_eq!(d(bb, fixed, "", "EASYPUMP II LT 125-25-S", "1"), large);
+        assert_eq!(d(bb, "A0101010201", "", "OMNICAN FINE", "1"), None);
+        assert_eq!(d("Baxter Healthcare SA", "A05010102", "", "", "2C1154KP"), variable);
+        assert_eq!(d("Baxter Healthcare SA", fixed, "", "", "2C2109K"), small);
+        assert_eq!(d("H.S. Hospital Service S.P.A.", "A05010201", "", "", "MF1BLU"), variable);
+        assert_eq!(d("H.S. Hospital Service S.P.A.", fixed, "", "", "INF330-10"), large);
+        assert_eq!(d("Nipro Corporation", fixed, "", "", "SFS-1001DP-EJ"), small);
+        assert_eq!(d("Nipro Corporation", fixed, "", "", "SFS-10-25P-EJ"), large);
+        assert_eq!(d("S&S Med Co.,Ltd.", "A05010201", "VL17", "", "VL17"), variable);
+        assert_eq!(d("S&S Med Co.,Ltd.", fixed, "X80", "", "X80"), large);
+        assert_eq!(d("S&S Med Co.,Ltd.", fixed, "L50", "", "L50"), None);
     }
 }

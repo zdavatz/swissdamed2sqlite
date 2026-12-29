@@ -2,7 +2,7 @@
 # company;MiGeL position or - (never a match);tokens, | = any of
 # Text: "<emdn> / <modelName> / <additionalDescription>", lower case.
 # ^token = description starts with it, @token = description contains it,
-# bare token = anywhere (EMDN, model, description). First match wins; no rule = normal matcher.
+# =token = reference number starts with it, bare token = anywhere (EMDN, model, description). First match wins; no rule = normal matcher.
 
 # --- DJO, LLC: spare parts, liners, straps
 DJO, LLC;-;^kit|^repl|^rep |@replacement|@replcmnt|@rplacmnt|@rplcmnt|@retrofit|@strap kit|@strap exten|@extension strap|@liner|@lnr|@bt lnr|@undersleeve|@cover|^assy|^sling assy|@pinch g|@condyle pad|^strap |^strap,|^std strap|@hinge kit|@lock kit|^staxx straps|@stop kit|^die cut|^scrw|^pad,|@attach|@pad set|@padding|@inserts|@bridge wing|^exos form ii wing|@anterior panel|@posterior t9|@lateral supports|@suspension sleeve|^donning aid|^pre-vent|^walker wrap|^ankle walker wrap|@diabetic shoe insole|^enfile|^shoulder cradle|^donjoy shoulder straps|@massaging back pad|@hypogastric|@hot/cold|@mesh bag|@impct guard|@impact guard
@@ -71,3 +71,26 @@ DJO, LLC;05.11.10.00.1;^abdostrap|^bellystrap|procare premium panel elastic bind
 DJO, LLC;09.02.01.02.1;n010201 / chattanooga dura
 # --- Yuwell adaptive servo-ventilators: the list row names the whole PAP family, only the description the model
 Suzhou Yuyue Medical Technology Co., Ltd.;14.11.03.00.2;@asv
+# --- elastomeric single-use infusion pumps (29.12.2026): volume from reference number, description or model
+# <= 100 ml 03.06.02.01, > 100 ml 03.06.02.02, variable flow and/or bolus 03.06.02.04
+# Easyflow MF 60 ml, LF 100 ml, BF 300 ml, BM 300 / 500 ml; Steadyflow states no volume, read by its AMF / ALF / ABF codes
+Adria Med S.r.l.;03.06.02.01.1;=mf0|=lf0|=lf1|=lf6
+Adria Med S.r.l.;03.06.02.02.1;=bf0|=bf1|=bf6|=bm00
+ADRIA MED S.r.l;03.06.02.01.1;=amf|=alf
+ADRIA MED S.r.l;03.06.02.02.1;=abf
+B. Braun Melsungen AG;03.06.02.01.1;^easypump ii lt 60-|^easypump ii lt 80-|^easypump ii lt 100-|^easypump ii st 50-|^easypump ii st 100-
+B. Braun Melsungen AG;03.06.02.02.1;^easypump ii lt |^easypump ii st 
+# Baxter: Multirate Infusor (bolus); Intermate 100 ml; Infusor / Folfusor by maximum fill volume (130 ml and more)
+Baxter Healthcare SA;03.06.02.04.1;=2c1154kp|=2c1155kp
+Baxter Healthcare SA;03.06.02.01.1;=2c2109k|=2c2110k|=2c2111k
+Baxter Healthcare SA;03.06.02.02.1;=2c2113k|=2c2114k|=2c1168k|=2c4008k|=2c4009k|=2c4063k|=2c4087k|=2c4156k|=2c4700k|=2c4701k|=2c4702k|=2c4705k|=2c4711k
+H.S. Hospital Service S.P.A.;03.06.02.04.1;a05010201
+H.S. Hospital Service S.P.A.;03.06.02.01.1;=inf06|=inf1
+H.S. Hospital Service S.P.A.;03.06.02.02.1;=inf3
+Nipro Corporation;03.06.02.01.1;=sfs-0501|=sfs-1001|=sfs-1002
+Nipro Corporation;03.06.02.02.1;=sfs-10-25p|=sfs-2-25p|=sfs-3-15p|=sfs-5-25p
+# CareVis: I = 180 ml, X = 450 ml by the catalogue's VI17 / VX214; S, M, L, G state no volume and stay out
+S&S Med Co.,Ltd.;03.06.02.04.1;a05010102|a05010201|a05010202
+S&S Med Co.,Ltd.;03.06.02.02.1;a05010101 / i|a05010101 / x
+# on-body injector, 20 ml
+Enable Injections Inc;03.06.02.01.1;=30129987
