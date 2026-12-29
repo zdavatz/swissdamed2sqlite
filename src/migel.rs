@@ -5434,6 +5434,9 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["sl thermo", "cizeta medicali france"], &[], "05.14.01.00.1"),
     (&["cirom", "cizeta medicali france"], &[], "22.04.01.00.1"),
     (&["perfo uni 3", "cizeta medicali france"], &[], "22.04.03.00.1"),
+    // CIZETA WRAP adaptive wraps (maintainer, 29.12.2026): region stated in the trade name.
+    (&["cizeta medicali spa", "cizeta wrap", "wrap fuss"], &[], "17.06.01.01.1"),
+    (&["cizeta medicali spa", "cizeta wrap", "wrap wade"], &[], "17.06.01.02.1"),
     // Varisan round-knit stockings (CIZETA SpA, maintainer 29.12.2026): class 2 = 23-32 mmHg,
     // class 3 = 34-46 mmHg (manufacturer). One-leg tights count as A-G (the Bauerfeind "AG waist"
     // precedent), A-TM (men) as A-T. Class 1, ATE, flat-knit, Lipocare capris and gloves stay out.
