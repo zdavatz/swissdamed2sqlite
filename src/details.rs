@@ -490,6 +490,8 @@ pub const LIMB_PROSTHESIS_MIGEL_CODE: &str = "24.03.01.00.1";
 /// Implantable rows are skipped (23.12.2026): an osseointegrated limb fixture
 /// (Permedica OPL) or a cosmetic calf implant (Eurosilicone) carries a
 /// limb-prosthesis EMDN but is surgery, not an orthopaedic-technician's prosthesis.
+/// Össur model BU00067 is skipped too (29.12.2026): the Rebound ACL / PCL knee braces,
+/// the ACL ones filed under the transtibial-prosthesis EMDN Y062409.
 pub fn load_udis_with_emdn_prefix(
     db_dir: &std::path::Path,
     prefixes: &[&str],
@@ -508,7 +510,9 @@ pub fn load_udis_with_emdn_prefix(
         let Ok(mut stmt) =
             conn.prepare(
             "SELECT udiDiCode FROM udi_details WHERE emdnCode LIKE ?1 || '%' \
-             AND COALESCE(implantable, '') <> 'true'",
+             AND COALESCE(implantable, '') <> 'true' \
+             AND NOT (companyName = 'Össur Iceland ehf.' \
+                      AND COALESCE(json_extract(rawJson, '$.basicUdi.modelName'), '') = 'BU00067')",
         )
         else {
             continue;

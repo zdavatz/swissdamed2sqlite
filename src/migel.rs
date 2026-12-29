@@ -1323,6 +1323,23 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     // 100 rows); "Pressure Infusion Bag" (a pressure cuff around an IV bag)
     // -> 99.30.06.02 Infusions-Set. 3/3 FP.
     "PROACT Medical Ltd.",
+    // --- 29.12.2026, whole catalogues outside the MiGeL ---
+    "Cardivais SA",                              // surgical drapes, gowns
+    "Exact Medical Manufacturing, Inc.",         // surgical drapes, equipment covers
+    "Iradimed Corporation",                      // MRI infusion pumps and monitors
+    "Medartis AG",                               // osteosynthesis plates, screws, trays
+    "Medtronic Xomed Inc",                       // ENT surgery
+    "NAUSICAA MEDICAL",                          // patient lifts, slings, transfer sheets
+    "NCS Lab S.r.l.",                            // shoulder surgery, professional stimulator
+    "Paragon 28, Inc",                           // foot and ankle implants
+    "ROHO Inc.",                                 // wheelchair cushions and back supports
+    "Reha-Stim Medtec GmbH",                     // gait-training machines
+    "SBM SAS",                                   // absorbable implants
+    "Sensimed SA",                               // Triggerfish glaucoma monitoring
+    "The Comfort Companies LLC",                 // wheelchair back supports
+    "Xiamen Tianzuo Medical Co.,Ltd.",           // resuscitators, airways, extrication collars
+    "Z-Systems AG",                              // dental implants
+    "miraDry Inc",                               // aesthetic microwave treatment
 ];
 
 /// Hard gates on structured UDI metadata: in-vitro diagnostics and Class III
@@ -3722,6 +3739,26 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["exit pocket", "emodial"],
     &["exit-pocket", "emodial"],
     &["diafix", "emodial"],
+    // --- 29.12.2026 ---
+    // Peritoneal-dialysis and IVF "transfer" homonyms, patient-transfer mattresses -> 03.07.09.20.
+    &["pd transfer set"],
+    &["trial transfer catheter"],
+    &["transfer-matratze"],
+    // Treatment couches and chairs -> 99.30.04.01 Behandlungs-Set.
+    &["behandlungsliege"],
+    &["behandlungsstuhl"],
+    // Vitrectomy contact lens (Alcon Grieshaber); also a stop-word on the contact lens pin.
+    &["surgical contact lens"],
+    // Padded skin protectors (the Millet precedent) and forefoot cushions, no position.
+    &["malleoli protector"],
+    &["vorfusspolsterbinde"],
+    // First-aid pressure dressing (the Holthaus Verbandpaeckchen precedent) -> 17.15.03.
+    &["compression bandage", "ningbo tianbo"],
+    // Flat-knit serial garments: ch. 17.15 is made-to-measure only (the Bellavar RTW precedent).
+    &["varisan flat"],
+    // Oessur knee-brace accessories.
+    &["knee shield", "oessur"],
+    &["knee buttress", "oessur"],
 ];
 
 /// Exclusions that only hold while the MiGeL has no enteral-nutrition block. The
@@ -4049,7 +4086,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // not lenses (11.09.2026).
     // "care solution" / "lens case": Bausch & Lomb ReNu / Biotrue lens-care
     // solutions are not lenses (29.09.2026).
-    (&["contact lens"], &["diagnostic", "gonio", "insertion", "removal", "care solution", "lens case", "hydrating drops", "peroxide", "conditioning", "h2o2"], "25.01.01.00.1"),
+    (&["contact lens"], &["surgical contact lens", "diagnostic", "gonio", "insertion", "removal", "care solution", "lens case", "hydrating drops", "peroxide", "conditioning", "h2o2"], "25.01.01.00.1"),
     (&["kontaktlinse"], &["diagnostik", "gonio", "insertion", "removal", "pflegemittel", "pflegemitel", "linsenbehaelter", "linsenlosung", "linsenloesung", "etui", "pinzette", "h2o2"], "25.01.01.00.1"),
     // Moretti "Scarpe ortopediche 4USOFT" — orthopaedic therapy shoes, same
     // treatment as Künzli rehab shoes → 26.01.04.01 Spezialschuhe für Orthesen,
@@ -5297,6 +5334,118 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["stack finger splint", "1m4"], &[], "22.06.03.00.1"),
     // Non-sterile knitted gauze compresses off the sterile Schlitzkompressen set; width via route_dimension.
     (&["strickkompressen", "unsteril", "medical gaze"], &[], "35.01.01.20.1"),
+    // --- 29.12.2026: medi SE & Co. KG. deviceName is the EMDN term, the trade name the brand
+    // only, so the pins are anchored on it (ch. 22 audit policy, readings from the names).
+    // Left on their scored code until decided: medi orthocox, Shoulder action, Epico active,
+    // Ankle RTS, M.step, protect.St.
+    (&["circaid juxta", "medi se & co"], &[], "17.06.01.02.1"),
+    (&["circaid reduction kit", "medi se & co"], &[], "17.06.01.02.1"),
+    (&["^lumbamed sacro", "medi se & co"], &[], "22.11.01.00.1"),
+    (&["^lumbamed maternity", "medi se & co"], &[], "05.14.05.00.1"),
+    (&["^protect.maternity", "medi se & co"], &[], "05.14.05.00.1"),
+    (&["^protect.collar soft with bar", "medi se & co"], &[], "22.12.02.00.1"),
+    (&["^rhizomed soft", "medi se & co"], &[], "05.07.01.00.1"),
+    (&["^manumed rfx", "medi se & co"], &[], "22.07.03.00.1"),
+    (&["^manumed active", "medi se & co"], &[], "05.07.14.00.1"),
+    (&["^manumed", "medi se & co"], &[], "22.07.01.00.1"),
+    (&["^medi cts", "medi se & co"], &[], "22.07.01.00.1"),
+    (&["^medi wrist support", "medi se & co"], &[], "05.07.10.00.1"),
+    (&["^epicomed", "medi se & co"], &[], "05.08.07.00.1"),
+    (&["^medi epibrace", "medi se & co"], &[], "22.08.06.00.1"),
+    (&["^medi epico rom", "medi se & co"], &[], "22.08.04.00.1"),
+    (&["^medi elastic elbow", "medi se & co"], &[], "05.08.05.00.1"),
+    (&["^medi arm fix", "medi se & co"], &[], "22.09.01.00.1"),
+    (&["^medi armschlinge", "medi se & co"], &[], "05.10.01.00.1"),
+    (&["^medi humeral fracture", "medi se & co"], &[], "23.24.01.00.1"),
+    (&["^medi sak", "medi se & co"], &[], "22.09.03.00.1"),
+    (&["^medi sas", "medi se & co"], &[], "22.09.03.00.1"),
+    (&["^medi slk", "medi se & co"], &[], "22.09.03.00.1"),
+    (&["^levamed stabili-tri", "medi se & co"], &[], "22.02.10.00.1"),
+    (&["^levamed active", "medi se & co"], &[], "05.02.14.00.1"),
+    (&["^levamed", "medi se & co"], &[], "05.02.12.00.1"),
+    (&["^medi ankle sport brace", "medi se & co"], &[], "22.02.02.00.1"),
+    (&["^medi elastic ankle", "medi se & co"], &[], "05.02.10.00.1"),
+    (&["^medi zweizug-knoechelbandage", "medi se & co"], &[], "05.02.10.00.1"),
+    (&["^genumedi pss", "medi se & co"], &[], "22.04.10.00.1"),
+    (&["^genumedi pt", "medi se & co"], &[], "05.04.13.00.1"),
+    (&["^genumedi pro", "medi se & co"], &[], "05.04.13.00.1"),
+    (&["^genumedi", "medi se & co"], &[], "05.04.12.00.1"),
+    (&["^medi pt control", "medi se & co"], &[], "05.04.13.00.1"),
+    (&["^medi elastic knee", "medi se & co"], &[], "05.04.10.00.1"),
+    (&["^m.4s oa", "medi se & co"], &[], "22.04.02.00.1"),
+    (&["^medi smartfit oa", "medi se & co"], &[], "22.04.02.00.1"),
+    (&["^medi soft oa", "medi se & co"], &[], "22.04.02.00.1"),
+    (&["^protect.4 oa", "medi se & co"], &[], "22.04.02.00.1"),
+    (&["^protect.4 evo", "medi se & co"], &[], "22.04.01.00.1"),
+    (&["^m.4", "medi se & co"], &[], "22.04.01.00.1"),
+    (&["^collamed", "medi se & co"], &[], "22.04.01.00.1"),
+    (&["^stabimed", "medi se & co"], &[], "22.04.01.00.1"),
+    (&["^medi rom", "medi se & co"], &["walker"], "22.04.04.00.1"),
+    (&["^medi classic", "medi se & co"], &[], "22.04.03.00.1"),
+    (&["^medi pts", "medi se & co"], &[], "22.04.03.00.1"),
+    // --- 29.12.2026: Össur Iceland ehf., trade name only (modelName is a BU number).
+    // The knitted Formfit Pro line is read like Bauerfeind's Train bandages (with pads).
+    (&["^miami tlso", "oessur"], &[], "22.15.01.00.1"),
+    (&["^formfit® pro knee oa", "oessur"], &[], "22.04.02.00.1"),
+    (&["^formfit® pro knee", "oessur"], &[], "05.04.12.00.1"),
+    (&["^formfit® pro ankle", "oessur"], &[], "05.02.12.00.1"),
+    (&["^formfit® pro elbow", "oessur"], &[], "05.08.07.00.1"),
+    (&["^formfit® pro wrist", "oessur"], &[], "05.07.14.00.1"),
+    (&["^formfit® wrist", "oessur"], &[], "22.07.01.00.1"),
+    (&["^formfit® universal wrist", "oessur"], &[], "22.07.01.00.1"),
+    (&["^exoform® wrist", "oessur"], &[], "22.07.01.00.1"),
+    (&["^exoform® carpal tunnel", "oessur"], &[], "22.07.01.00.1"),
+    (&["^spectra® wrist brace", "oessur"], &[], "22.07.01.00.1"),
+    (&["^wrist brace", "oessur"], &[], "22.07.01.00.1"),
+    (&["^wrist / thumb brace", "oessur"], &[], "22.07.01.00.1"),
+    (&["^formfit® tennis elbow", "oessur"], &[], "22.08.06.00.1"),
+    (&["^rebound® post-op elbow", "oessur"], &[], "22.08.04.00.1"),
+    (&["^formfit® shoulder brace", "oessur"], &[], "22.09.02.00.1"),
+    (&["shoulder immobili", "oessur"], &[], "22.09.01.00.1"),
+    (&["^sling and swathe", "oessur"], &[], "22.09.01.00.1"),
+    (&["^shoulder abduction sling", "oessur"], &[], "22.09.03.00.1"),
+    (&["ankle stirrup", "oessur"], &[], "22.02.01.00.1"),
+    (&["^formfit® ankle", "oessur"], &[], "22.02.02.00.1"),
+    (&["^rebound® ankle brace", "oessur"], &[], "22.02.02.00.1"),
+    (&["^neoprene knee sleeve", "oessur"], &[], "05.04.10.00.1"),
+    (&["^neoprene knee support with stabilized patella", "oessur"], &[], "05.04.12.00.1"),
+    (&["^neoprene hinged knee", "oessur"], &[], "22.04.01.00.1"),
+    (&["^neoprene wraparound hinged knee", "oessur"], &[], "22.04.01.00.1"),
+    (&["^formfit® knee hinged", "oessur"], &[], "22.04.01.00.1"),
+    (&["^rebound® knee", "oessur"], &["immobilizer"], "22.04.01.00.1"),
+    // Filed under a limb-prosthesis EMDN by mistake (see details.rs); the custom one is a Massorthese.
+    (&["^rebound® acl custom", "oessur"], &[], "23.04.01.00.1"),
+    (&["^rebound® acl", "oessur"], &[], "22.04.01.00.1"),
+    (&["post-op knee", "oessur"], &[], "22.04.04.00.1"),
+    (&["^rebound® hip", "oessur"], &[], "22.05.02.00.1"),
+    (&["^unloader® hip", "oessur"], &[], "22.05.02.00.1"),
+    // Covers of prosthetic knees, filed under EMDN Y090399 instead of a limb-prosthesis code.
+    (&["^knee cap", "oessur"], &[], "24.03.01.00.1"),
+    (&["^shin ferrule for balance", "oessur"], &[], "24.03.01.00.1"),
+    // --- 29.12.2026: CIZETA MEDICALI France, serial orthoses; the model name carries the family.
+    (&["a2t", "cizeta medicali france"], &[], "22.02.02.00.1"),
+    (&["cistab", "cizeta medicali france"], &[], "22.02.01.00.1"),
+    (&["talo strapp", "cizeta medicali france"], &[], "05.02.13.00.1"),
+    (&["perfo bras", "cizeta medicali france"], &[], "22.09.01.00.1"),
+    (&["gilet d", "cizeta medicali france"], &[], "22.09.01.00.1"),
+    (&["sl maternity", "cizeta medicali france"], &[], "05.14.05.00.1"),
+    (&["sl activite", "cizeta medicali france"], &[], "22.14.01.00.1"),
+    (&["sl 500", "cizeta medicali france"], &[], "22.14.01.00.1"),
+    (&["sl thermo", "cizeta medicali france"], &[], "05.14.01.00.1"),
+    (&["cirom", "cizeta medicali france"], &[], "22.04.01.00.1"),
+    (&["perfo uni 3", "cizeta medicali france"], &[], "22.04.03.00.1"),
+    // Class 2 thigh stockings off the class-3 A-F position (CIZETA class 1 = 15-20 mmHg,
+    // so its class 2 is the RAL one, not the French 15-20 mmHg).
+    (&["varisan evolution", "schenkelstrumpf mit haftband a-g kkl2"], &[], "17.02.01.05.1"),
+    // Milex silicone pessaries (Cooper Surgical): "alle Formen und Grössen".
+    (&["incontinence dish and ring pessaries"], &[], "15.30.01.00.1"),
+    // ZOLL LifeVest: the Class III monitor itself; its accessories already score there.
+    (&["lifevest wearable defibrillator"], &[], "09.03.01.00.2"),
+    // Zhende island dressings off the Superabsorber (the OneMed precedent of 08.12.).
+    (&["absorbent adhesive dressing", "zhende"], &[], "35.01.10.10.1"),
+    (&["transparent film dressing with absorbent pad", "zhende"], &[], "35.01.10.10.1"),
+    // Fabrifoam finger strap (the Catell Buddy Strap precedent).
+    (&["finger strap", "fabrifoam"], &[], "22.06.01.00.1"),
 ];
 
 /// Check the curated forced-match rules against the raw (pre-enrichment)
