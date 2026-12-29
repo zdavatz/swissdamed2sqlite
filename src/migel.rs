@@ -5451,6 +5451,13 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["^medi rom", "medi se & co"], &["walker"], "22.04.04.00.1"),
     (&["^medi classic", "medi se & co"], &[], "22.04.03.00.1"),
     (&["^medi pts", "medi se & co"], &[], "22.04.03.00.1"),
+    // medi, constructions per search excerpts of the product pages; M.step inferred (maintainer, 29.12.2026).
+    (&["^medi shoulder action", "medi se & co"], &[], "22.09.02.00.1"),
+    (&["^medi orthocox", "medi se & co"], &[], "05.06.02.00.1"),
+    (&["^medi ankle rts", "medi se & co"], &[], "22.02.02.00.1"),
+    (&["^protect.st", "medi se & co"], &[], "22.04.02.00.1"),
+    (&["^medi epico active", "medi se & co"], &[], "22.08.04.00.1"),
+    (&["^m.step", "medi se & co"], &[], "22.02.01.00.1"),
     // --- 29.12.2026: Össur Iceland ehf., trade name only (modelName is a BU number).
     // The knitted Formfit Pro line is read like Bauerfeind's Train bandages (with pads).
     (&["^miami tlso", "oessur"], &[], "22.15.01.00.1"),
