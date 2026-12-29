@@ -3199,6 +3199,7 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // "finger cot" would take Bota's genuine DIGIFIX finger splints);
     // REH4MAT modular wheelchair posture systems (EMDN Y180939) -> 23.21.01.
     &["cervical scraper"],
+    &["cytology brush"],
     &["latex finger cot"],
     &["posturale kompressionsorthese"],
     // 21.10.2026: paraffin heat packs -> 23.25.01 Schulter-Orthesen (bare
@@ -5171,6 +5172,53 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["stab cheville gibortho", "gibaud"], &[], "22.02.02.00.1"),
     (&["attelle poignet doigt", "gibaud"], &[], "22.07.03.00.1"),
     (&["tennis elbow", "gibaud"], &[], "22.08.06.00.1"),
+    // Gibaud serial range (maintainer, 29.12.2026), anchored on the French trade name (`fr^`): the
+    // deviceName is shared by a whole group. Constructions per Vidal and the Gibaud leaflets.
+    (&["fr^lombogib maternity", "gibaud"], &[], "05.14.05.00.1"),
+    (&["fr^lombogib bb", "gibaud"], &[], "05.14.05.00.1"),
+    (&["fr^lombogib finesse", "gibaud"], &[], "22.14.02.00.1"),
+    (&["fr^lombogib", "gibaud"], &[], "22.14.01.00.1"),
+    (&["fr^action v", "gibaud"], &[], "22.14.01.00.1"),
+    (&["fr^ceinture chaleur", "gibaud"], &[], "05.14.01.00.1"),
+    (&["fr^ceinture gibaud abdominale", "gibaud"], &[], "05.11.10.00.1"),
+    (&["fr^ceinture gibaud thoracique", "gibaud"], &[], "05.13.02.00.1"),
+    (&["fr^collier c1", "gibaud"], &[], "22.12.01.00.1"),
+    (&["fr^collier c2", "gibaud"], &[], "22.12.02.00.1"),
+    (&["fr^collier gibortho c3", "gibaud"], &[], "22.12.02.00.1"),
+    (&["fr^poignet conseil", "gibaud"], &[], "05.07.10.00.1"),
+    (&["fr^poignet de force", "gibaud"], &[], "05.07.10.00.1"),
+    (&["fr^maintien poignet pouce", "gibaud"], &[], "05.07.11.00.1"),
+    (&["fr^manugib 3d", "gibaud"], &[], "05.07.11.00.1"),
+    (&["fr^manugib", "gibaud"], &[], "22.07.01.00.1"),
+    (&["fr^orthese de poignet", "gibaud"], &[], "22.07.01.00.1"),
+    (&["fr^orthese poignet pouce", "gibaud"], &[], "22.07.01.00.1"),
+    (&["fr^coudiere", "gibaud"], &[], "05.08.05.00.1"),
+    (&["fr^elbowgib", "gibaud"], &[], "22.08.06.00.1"),
+    (&["fr^bandouliere", "gibaud"], &[], "05.10.01.00.1"),
+    (&["fr^blocage claviculaire", "gibaud"], &[], "22.09.05.00.1"),
+    (&["fr^epauliere chaleur", "gibaud"], &[], "05.09.05.00.1"),
+    (&["fr^gilet de serie", "gibaud"], &[], "22.09.01.00.1"),
+    (&["fr^malleogib 3d strap", "gibaud"], &[], "05.02.13.00.1"),
+    (&["fr^malleogib 3d", "gibaud"], &[], "05.02.10.00.1"),
+    (&["fr^chevillere", "gibaud"], &[], "05.02.10.00.1"),
+    (&["fr^attelle standard", "gibaud"], &[], "22.04.03.00.1"),
+    (&["fr^attelle universelle", "gibaud"], &[], "22.04.03.00.1"),
+    (&["fr^genugib 3d ligamentaire", "gibaud"], &[], "05.04.13.00.1"),
+    (&["fr^genugib 3d rotulienne", "gibaud"], &[], "05.04.12.00.1"),
+    (&["fr^genugib 3d articulee", "gibaud"], &[], "22.04.01.00.1"),
+    (&["fr^genugib 3d", "gibaud"], &[], "05.04.10.00.1"),
+    (&["fr^genugib arthrose", "gibaud"], &[], "22.04.02.00.1"),
+    (&["fr^genugib open", "gibaud"], &[], "22.04.01.00.1"),
+    (&["fr^genugib stab", "gibaud"], &[], "22.04.01.00.1"),
+    (&["fr^genugib poly c", "gibaud"], &[], "22.04.02.00.1"),
+    (&["fr^genugib postop", "gibaud"], &[], "22.04.04.00.1"),
+    (&["fr^genugib patella", "gibaud"], &[], "05.04.13.00.1"),
+    (&["fr^genugib rom", "gibaud"], &[], "22.04.02.00.1"),
+    (&["fr^genou dv4", "gibaud"], &[], "05.04.10.00.1"),
+    (&["fr^genouillere rotulienne", "gibaud"], &[], "05.04.12.00.1"),
+    (&["fr^genouillere", "gibaud"], &[], "05.04.10.00.1"),
+    (&["fr^soutien rotulien", "gibaud"], &[], "22.04.10.00.1"),
+    (&["fr^post op dech", "gibaud"], &[], "26.01.04.02.1"),
     // PAVIS (Italian; the deviceName is only the product line).
     (&["aste policentriche", "pavis spa"], &[], "22.04.01.00.1"),
     (&["lca-lcp", "pavis spa"], &[], "22.04.01.00.1"),
@@ -5529,15 +5577,27 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
 /// Check the curated forced-match rules against the raw (pre-enrichment)
 /// combined text. Returns the pinned MiGeL item if a rule fires and its
 /// position exists in the current XLSX (else falls through to the heuristic).
-fn find_forced_match(raw_combined: &str, migel_items: &[MigelItem]) -> Option<usize> {
+fn find_forced_match(
+    raw_combined: &str,
+    raw_fr: &str,
+    migel_items: &[MigelItem],
+) -> Option<usize> {
     // A token starting with `^` must sit at the very start of the text (23.12.2026).
     // The matcher text begins with the row's own trade name, so `^bort sellafix`
     // pins only the SellaFix row, not its siblings whose shared group deviceName
     // ("BORT SellaDur / BORT SellaFix K / …") repeats every sibling's name.
+    // `fr^` anchors on the French text instead (29.12.2026): for a registrant that files
+    // only French trade names (Gibaud), the combined text starts with the deviceName.
     let head = raw_combined.trim_start();
-    let has = |t: &&str| match t.strip_prefix('^') {
-        Some(p) => head.starts_with(p),
-        None => raw_combined.contains(t),
+    let head_fr = raw_fr.trim_start();
+    let has = |t: &&str| {
+        if let Some(p) = t.strip_prefix("fr^") {
+            head_fr.starts_with(p)
+        } else if let Some(p) = t.strip_prefix('^') {
+            head.starts_with(p)
+        } else {
+            raw_combined.contains(t)
+        }
     };
     for &(all_of, none_of, position_nr) in FORCED_MATCHES {
         if all_of.iter().all(has)
@@ -5972,7 +6032,8 @@ pub fn find_best_migel_match<'a>(
     // the metadata gate below (e.g. Omnipod 5 is CLASS_III yet genuine MiGeL).
     let raw_combined =
         normalize_german(&format!("{} {} {} {}", desc_de, desc_fr, desc_it, brand)).to_lowercase();
-    if let Some(idx) = find_forced_match(&raw_combined, migel_items) {
+    let raw_fr = normalize_german(desc_fr).to_lowercase();
+    if let Some(idx) = find_forced_match(&raw_combined, &raw_fr, migel_items) {
         // Forced pins name a single position, but many dressing/plaster/bandage
         // pins (pflasterspule, sparablanc, combifix, conviva) target a size
         // family — refine the pin to the correctly-sized sibling when the raw
