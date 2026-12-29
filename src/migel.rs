@@ -5434,9 +5434,30 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["sl thermo", "cizeta medicali france"], &[], "05.14.01.00.1"),
     (&["cirom", "cizeta medicali france"], &[], "22.04.01.00.1"),
     (&["perfo uni 3", "cizeta medicali france"], &[], "22.04.03.00.1"),
-    // Class 2 thigh stockings off the class-3 A-F position (CIZETA class 1 = 15-20 mmHg,
-    // so its class 2 is the RAL one, not the French 15-20 mmHg).
-    (&["varisan evolution", "schenkelstrumpf mit haftband a-g kkl2"], &[], "17.02.01.05.1"),
+    // Varisan round-knit stockings (CIZETA SpA, maintainer 29.12.2026): class 2 = 23-32 mmHg,
+    // class 3 = 34-46 mmHg (manufacturer). One-leg tights count as A-G (the Bauerfeind "AG waist"
+    // precedent), A-TM (men) as A-T. Class 1, ATE, flat-knit, Lipocare capris and gloves stay out.
+    (&["cizeta medicali spa", "kkl2", "schwangerschaftsstrumpfhose"], &["varisan flat"], "17.02.01.09.1"),
+    (&["cizeta medicali spa", "kkl2", " a-d "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.02.01.01.1"),
+    (&["cizeta medicali spa", "kkl2", " a-gh "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.02.01.05.1"),
+    (&["cizeta medicali spa", "kkl2", " a-gtl "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.02.01.05.1"),
+    (&["cizeta medicali spa", "kkl2", " a-gtr "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.02.01.05.1"),
+    (&["cizeta medicali spa", "kkl2", " einbein-strumpfhose a-t "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.02.01.05.1"),
+    (&["cizeta medicali spa", "kkl2", " a-g "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.02.01.05.1"),
+    (&["cizeta medicali spa", "kkl2", " a-tu "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.02.01.09.1"),
+    (&["cizeta medicali spa", "kkl2", " a-tm "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.02.01.07.1"),
+    (&["cizeta medicali spa", "kkl2", " a-t "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.02.01.07.1"),
+    (&["cizeta medicali spa", "kkl3", " a-d "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.03.01.01.1"),
+    (&["cizeta medicali spa", "kkl3", " a-gh "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.03.01.05.1"),
+    (&["cizeta medicali spa", "kkl3", " a-gtl "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.03.01.05.1"),
+    (&["cizeta medicali spa", "kkl3", " a-gtr "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.03.01.05.1"),
+    (&["cizeta medicali spa", "kkl3", " einbein-strumpfhose a-t "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.03.01.05.1"),
+    (&["cizeta medicali spa", "kkl3", " a-g "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.03.01.05.1"),
+    (&["cizeta medicali spa", "kkl3", " a-tm "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.03.01.07.1"),
+    (&["cizeta medicali spa", "kkl3", " a-t "], &["varisan flat", "ulcus", "ulcer", "armstrumpf"], "17.03.01.07.1"),
+    (&["cizeta medicali spa", "varisan armsleeve", "kkl2"], &[], "17.02.01.11.1"),
+    // Dr. Arabin silicone pessaries; the cerclage pessary (pregnancy) and the vaginal expander are none.
+    (&["pessar", "dr. arabin gmbh"], &["cerclage", "scheidendehner"], "15.30.01.00.1"),
     // Milex silicone pessaries (Cooper Surgical): "alle Formen und Grössen".
     (&["incontinence dish and ring pessaries"], &[], "15.30.01.00.1"),
     // ZOLL LifeVest: the Class III monitor itself; its accessories already score there.
