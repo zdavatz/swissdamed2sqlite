@@ -3202,6 +3202,8 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     &["cytology brush"],
     // CIZETA France Veinalgic: adjustable wraps after sclerotherapy, no position (maintainer, 29.12.2026).
     &["veinalgic"],
+    // medi posture shirt: a posture corrector, no MiGeL position.
+    &["posture plus", "medi se & co"],
     &["latex finger cot"],
     &["posturale kompressionsorthese"],
     // 21.10.2026: paraffin heat packs -> 23.25.01 Schulter-Orthesen (bare
@@ -5425,6 +5427,16 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     // Ankle RTS, M.step, protect.St.
     (&["circaid juxta", "medi se & co"], &[], "17.06.01.02.1"),
     (&["circaid reduction kit", "medi se & co"], &[], "17.06.01.02.1"),
+    // Constructions per the medi brochure and product pages: four dorsal stays, stays
+    // with straps, modular, pad only (29.12.2026). Spinomed keeps 22.15.01.
+    (&["^lumbamed basic", "medi se & co"], &[], "22.14.01.00.1"),
+    (&["^lumbamed active", "medi se & co"], &[], "22.14.01.00.1"),
+    (&["^lumbamed facet", "medi se & co"], &[], "22.14.01.00.1"),
+    (&["^lumbamed stabil", "medi se & co"], &[], "22.14.02.00.1"),
+    (&["^lumbamed disc", "medi se & co"], &[], "22.14.06.00.1"),
+    (&["^lumbamed plus", "medi se & co"], &[], "05.14.02.00.1"),
+    (&["^medi 3 c", "medi se & co"], &["collar"], "22.13.02.00.1"),
+    (&["^medi 4c", "medi se & co"], &[], "22.13.02.00.1"),
     (&["^lumbamed sacro", "medi se & co"], &[], "22.11.01.00.1"),
     (&["^lumbamed maternity", "medi se & co"], &[], "05.14.05.00.1"),
     (&["^protect.maternity", "medi se & co"], &[], "05.14.05.00.1"),

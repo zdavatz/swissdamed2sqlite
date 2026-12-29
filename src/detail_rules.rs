@@ -190,5 +190,8 @@ mod tests {
         assert_eq!(d("M04010101", "718005"), Some(Some("35.01.10.10.1")));
         assert_eq!(d("M04010101", "SSDN1010A"), None);
         assert_eq!(d("M04010101", "4457"), None);
+        assert_eq!(d("M04010202", "220947"), Some(Some("35.05.10.10.1")));
+        assert_eq!(d("M04010201", "138941"), Some(Some("35.01.09.30.1")));
+        assert_eq!(d("M04010201", "401620"), Some(Some("35.01.09.01.1")));
     }
 }

@@ -97,3 +97,7 @@ Enable Injections Inc;03.06.02.01.1;=30129987
 # --- Zhende sterile wound dressings (29.12.2026): FIWA film and fleece dressings share one name, only EMDN / article number tell them apart
 Zhende Medical Co Ltd;35.05.10.01.1;m04010102
 Zhende Medical Co Ltd;35.01.10.10.1;=718|=msce|=4762|=4764|=4768
+# Zhende unsterile rolls: film, wide fixing fleece (138941-138945), tape; no size in the data, narrowest position
+Zhende Medical Co Ltd;35.05.10.10.1;m04010202
+Zhende Medical Co Ltd;35.01.09.30.1;=1389
+Zhende Medical Co Ltd;35.01.09.01.1;m04010201
