@@ -1340,6 +1340,12 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "Xiamen Tianzuo Medical Co.,Ltd.",           // resuscitators, airways, extrication collars
     "Z-Systems AG",                              // dental implants
     "miraDry Inc",                               // aesthetic microwave treatment
+    // --- 30.12.2026, whole catalogues outside the MiGeL ---
+    "7D Surgical ULC",                           // spinal navigation instruments
+    "Blink Medical Ltd",                         // ophthalmic surgery instruments
+    "Cidelec",                                   // sleep-lab polygraphy
+    "Foremount Enterprise Co., Ltd.",            // breathing circuits, anaesthesia masks
+    "HD Rehab AB",                               // wheelchair accessories
 ];
 
 /// Hard gates on structured UDI metadata: in-vitro diagnostics and Class III
@@ -3764,6 +3770,27 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // Oessur knee-brace accessories.
     &["knee shield", "oessur"],
     &["knee buttress", "oessur"],
+    // --- 30.12.2026 ---
+    // McDavid sports compression sleeves and socks: no Swiss class (the Herzog / Bauerfeind precedent).
+    &["compression sock", "united sports brands"],
+    &["compression calf sleeve", "united sports brands"],
+    &["compression arm sleeve", "united sports brands"],
+    &["multi compression sleeve", "united sports brands"],
+    &["multisports arm sleeve", "united sports brands"],
+    // Pressure dressings after pacemaker / angiography procedures (the FemoStop precedent) -> 17.15.03.
+    &["premofix"],
+    // Non-sterile button cannulas have no position; leg-holder pad cover.
+    &["unsterile einweg-knopfkan"],
+    &["einweg-auflagekissen"],
+    // Patient-transfer slide sheets and gloves -> 03.07.09.20, transfer sheet -> 35.05.05.
+    &["tube slide sheet"],
+    &["umbettungslaken"],
+    // Orthoservice lumbar brace accessory.
+    &["lumbar pad", "orthoservice"],
+    // CAIR hospital IV lines, stopcocks and valves -> the 99.30.06.02 watch code. No company
+    // scope: its enteral range fits ch. 03.01 of the 2027 edition.
+    &["extension sets", "cair lgl"],
+    &["valves", "cair lgl"],
 ];
 
 /// Exclusions that only hold while the MiGeL has no enteral-nutrition block. The
@@ -3880,6 +3907,66 @@ const PAP_ACCESSORY_STOPS: &[&str] = &[
 /// ranking would drift to a sibling code. Every trigger below was verified
 /// against the full UDI corpus to hit only the intended rows.
 const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
+    // --- 30.12.2026: United Sports Brands (McDavid / Shock Doctor), serial sports supports off the
+    // ch. 23 Massorthesen codes; the device name carries the construction (readings).
+    (&["knee strap patella", "united sports brands"], &[], "22.04.10.00.1"),
+    (&["knee", "hinge", "united sports brands"], &[], "22.04.01.00.1"),
+    (&["bio-logix knee brace", "united sports brands"], &[], "22.04.01.00.1"),
+    (&["knee", "stays", "united sports brands"], &[], "05.04.13.00.1"),
+    (&["knee", "open patella", "united sports brands"], &[], "05.04.12.00.1"),
+    (&["knee", "gel buttress", "united sports brands"], &[], "05.04.12.00.1"),
+    (&["knee", "united sports brands"], &[], "05.04.10.00.1"),
+    (&["ankle", "gel but", "united sports brands"], &[], "05.02.12.00.1"),
+    (&["ankle support mesh", "united sports brands"], &[], "05.02.13.00.1"),
+    (&["ankle support w/ figure 8", "united sports brands"], &[], "05.02.13.00.1"),
+    (&["ankle slv 4 way", "united sports brands"], &[], "05.02.13.00.1"),
+    (&["ankle sleeve", "united sports brands"], &[], "05.02.10.00.1"),
+    (&["ankle", "united sports brands"], &[], "22.02.02.00.1"),
+    (&["elbow strap", "united sports brands"], &[], "22.08.06.00.1"),
+    (&["tennis elbow support strap", "united sports brands"], &[], "22.08.06.00.1"),
+    (&["elbow", "gel buttress", "united sports brands"], &[], "05.08.07.00.1"),
+    (&["elbow support w/ strap", "united sports brands"], &[], "05.08.08.00.1"),
+    (&["elbow", "united sports brands"], &[], "05.08.05.00.1"),
+    (&["shoulder", "united sports brands"], &[], "05.09.05.00.1"),
+    (&["wrist sleeve adj", "united sports brands"], &[], "05.07.10.00.1"),
+    (&["wrist wrap adj", "united sports brands"], &[], "05.07.10.00.1"),
+    (&["back compression knit support", "united sports brands"], &[], "05.14.01.00.1"),
+    // Meditex "URIEL" serial supports off ch. 23 (readings from the trade names).
+    (&["hallux valgus", "meditex group"], &[], "22.01.01.00.1"),
+    (&["ankle bandage", "meditex group"], &[], "05.02.10.00.1"),
+    (&["ankle support", "meditex group"], &[], "05.02.10.00.1"),
+    (&["hinged and mechanical knee braces", "meditex group"], &[], "22.04.01.00.1"),
+    (&["knee supports and sleeves", "meditex group"], &[], "05.04.10.00.1"),
+    (&["uriel® finger splint", "meditex group"], &[], "22.06.03.00.1"),
+    (&["uriel® thumb support", "meditex group"], &[], "05.07.01.00.1"),
+    (&["uriel® wrist & thumb splint", "meditex group"], &[], "22.07.01.00.1"),
+    (&["uriel® wrist splint", "meditex group"], &[], "22.07.01.00.1"),
+    (&["tennis elbow strap", "meditex group"], &[], "22.08.06.00.1"),
+    (&["clavicle support", "meditex group"], &[], "22.09.05.00.1"),
+    // Orthoservice paediatric "ORTHO 14" line: only the article number tells the products apart
+    // (descriptions in the details DB). 14-810 "shower for lower leg and foot" is left open.
+    (&["ortho 14-100", "orthoservice"], &[], "22.12.01.00.1"),
+    (&["ortho 14-105", "orthoservice"], &[], "22.12.02.00.1"),
+    (&["ortho 14-305", "orthoservice"], &[], "22.09.01.00.1"),
+    (&["ortho 14-310", "orthoservice"], &[], "05.10.01.00.1"),
+    (&["ortho 14-315", "orthoservice"], &[], "22.09.05.00.1"),
+    (&["ortho 14-500", "orthoservice"], &[], "22.07.01.00.1"),
+    (&["ortho 14-502", "orthoservice"], &[], "22.07.01.00.1"),
+    (&["ortho 14-700", "orthoservice"], &[], "22.04.03.00.1"),
+    (&["ortho 14-800", "orthoservice"], &[], "22.02.01.00.1"),
+    (&["ortho 14-805", "orthoservice"], &[], "22.02.04.00.1"),
+    // Orthobroker: only the two XXS sizes; the other thumb spicas stay unmatched (16.11.2026).
+    (&["thumb spica splint-xxs", "orthobroker"], &[], "22.07.01.00.1"),
+    // Basko ostomy support belts (the Caroli / Ruthner / PAVIS precedent).
+    (&["stomacare-bandage", "basko healthcare"], &[], "29.01.01.00.1"),
+    // Darco closed healing shoe (Verbandschuh), not an orthosis shoe.
+    (&["allround shoe", "darco"], &[], "26.01.04.02.1"),
+    // Sterile button cannulas (the Yellow's precedent); the non-sterile ones are excluded.
+    (&["^sterile einweg-knopfkan", "pemax"], &[], "99.31.03.01.1"),
+    // TENS device, not the electrode (the TensCare precedent).
+    (&["transcutaneous electrical nerve stimulators", "andon health"], &[], "09.02.01.01.1"),
+    // Sterile non-adherent absorbent dressing (the Kingphar precedent).
+    (&["sterile non-adherent dressing", "suzhou vicon"], &[], "35.01.04.01.1"),
     // 25.12.2026 DJO, LLC (Aircast / DonJoy / ProCare / Exos / Compex): product group sits in the modelName.
     (&["dr. comfort", "djo, llc"], &[], "26.01.04.01.1"),
     (&["off-loading diabetic", "djo, llc"], &[], "26.01.04.02.1"),
@@ -4377,7 +4464,7 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
         // "trionic" = Trionic Walker all-terrain rollator (09.10.2026).
         // "sunrise medical" = rollators with seat, EMDN Y120609 (23.10.2026).
         // "sara stedy" = Arjo standing / transfer aid (03.11.2026).
-        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy", "shunkangda", "sitzstock", "keile set", "gehhilfe", "gehtrainer", "troja", "walker cover", "walker replacement", "walker retrofit", "walker extension pad", "ice pad, walker", "procare walkers"],
+        &["human motion", "first aid", "yano", "gehwagen", "rollator", "gehgestell", "walking frame", "lightwalker", "trionic", "sunrise medical", "sara stedy", "shunkangda", "sitzstock", "keile set", "gehhilfe", "gehtrainer", "troja", "bison", "walker cover", "walker replacement", "walker retrofit", "walker extension pad", "ice pad, walker", "procare walkers"],
         "22.02.04.00.1",
     ),
     // --- Jul 10 2026 (intra-day) ---
