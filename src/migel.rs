@@ -1346,6 +1346,14 @@ pub const EXCLUDED_COMPANIES: &[&str] = &[
     "Cidelec",                                   // sleep-lab polygraphy
     "Foremount Enterprise Co., Ltd.",            // breathing circuits, anaesthesia masks
     "HD Rehab AB",                               // wheelchair accessories
+    // --- 31.12.2026, whole catalogues outside the MiGeL ---
+    "APTACA",                                    // laboratory tubes, containers, sampling swabs
+    "Bio Composants Médicaux [FR]",              // dental posts and lab material
+    "Given Imaging Inc.",                        // capsule endoscopy, reflux and manometry
+    "Kico Knee Innovation Company Pty Ltd",      // surgical navigation, shoulder guides
+    "OPTIKON 2000 S.p.A",                        // ophthalmic surgery
+    "Wujiang Kangxin Surgical Dressings Co., Ltd.", // dialysis and catheter exchange packs
+    "X-CEN-TEK GmbH & Co.KG",                    // rescue splints, stretchers, transfer sheets
 ];
 
 /// Hard gates on structured UDI metadata: in-vitro diagnostics and Class III
@@ -3791,6 +3799,41 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // scope: its enteral range fits ch. 03.01 of the 2027 edition.
     &["extension sets", "cair lgl"],
     &["valves", "cair lgl"],
+    // --- 31.12.2026 ---
+    // UROTECH / UROVISION nephrostomy catheters -> 29.01.01 Stoma (the optimed / Argon precedent);
+    // no company scope, UROVISION also files bladder catheters.
+    &["nephrostomy catheters and sets nel"],
+    // Avanos BALLARD intensive-care suction -> 23.23.01 via "with Elbow".
+    &["ballard*", "closed suction"],
+    // AMT accessories of the MiniACE / MiniSPC / G-JET buttons; the rest of the range is enteral
+    // and fits ch. 03.01 of the 2027 edition, so no company scope.
+    &["miniace", "irrigation"],
+    &["minispc", "drainage"],
+    &["luer adapter with syringe"],
+    // Crosstex dental X-ray sensor cushions (the 21.07.02 magnet) and barrier film.
+    &["sensor slippers"],
+    &["barrier film with finger lift"],
+    // Dealfa (forni / Touchmed): X-ray swabs and laparotomy cloths (the Medline XRD precedent), round
+    // swabs, cannula and scar dressings, unsterile absorbent dressing: no position.
+    &["rx", "dealfa"],
+    &["rundtupfer", "dealfa"],
+    &["i.v. dressing", "dealfa"],
+    &["chelo stop"],
+    &["nicht klebende wundkompresse", "dealfa"],
+    &["tricot-longuetten", "medical gaze"],
+    // North Coast Medical: compression gloves and oedema finger sleeves without a class (the Brownmed /
+    // Mediroyal precedent), splint-making parts (NOBASPLINT), therapy aids and padding (ASP Global).
+    &["compression glove", "north coast medical"],
+    &["finger sleeves", "north coast medical"],
+    &["finger slings", "north coast medical"],
+    &["base 2 ", "north coast medical"],
+    &["finger separator", "north coast medical"],
+    &["circumference gauge", "north coast medical"],
+    &["elbow protector", "north coast medical"],
+    // Variteks knee-high stockings state no compression class (the VENOSAN precedent).
+    &["kompressionsstrumpf", "variteks"],
+    // medi 2in1: neither region nor class in the row, had scored to the made-to-measure arm code.
+    &["medi 2in1"],
 ];
 
 /// Exclusions that only hold while the MiGeL has no enteral-nutrition block. The
@@ -3806,6 +3849,9 @@ const PRE_2027_ENTERAL_EXCLUSIONS: &[&[&str]] = &[
     &["nutrisafe2"],
     // Degania gastrostomy tubes and buttons, Danumed extension sets (18.12.2026).
     &["gastrostomy"],
+    // Applied Medical Technology balloon gastrostomy tubes and stoma gauge (31.12.2026).
+    &["balloon g-tube"],
+    &["balloon stoma measurement device"],
 ];
 
 /// True if the edition has the enteral-nutrition block of 01.01.2027 (ch. 03.01.06 Gastrosonde).
@@ -3907,6 +3953,57 @@ const PAP_ACCESSORY_STOPS: &[&str] = &[
 /// ranking would drift to a sibling code. Every trigger below was verified
 /// against the full UDI corpus to hit only the intended rows.
 const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
+    // --- 31.12.2026: Variteks, serial supports and orthoses off the ch. 23 Massorthesen codes
+    // (readings from the trade names, ch. 22 audit policy).
+    (&["handgelenkorthese mit schiene", "variteks"], &[], "22.07.01.00.1"),
+    (&["handgelenkschiene mit daumenfassung", "variteks"], &[], "22.07.01.00.1"),
+    (&["daumenorthese", "variteks"], &[], "22.07.01.00.1"),
+    (&["handgelenkgurt", "variteks"], &[], "05.07.10.00.1"),
+    (&["dreieckspelotte", "variteks"], &[], "05.14.02.00.1"),
+    (&["schwangerschaftsstuetze", "variteks"], &[], "05.14.05.00.1"),
+    (&["lumbosakralorthese", "variteks"], &[], "05.14.01.00.1"),
+    (&["rippenstuetzgurt", "variteks"], &[], "05.13.02.00.1"),
+    (&["philadelphia-halsorthese", "variteks"], &[], "22.12.02.00.1"),
+    (&["sprunggelenkbandage mit spiralstaeben", "variteks"], &[], "22.02.02.00.1"),
+    (&["sprunggelenkorthese mit flexiblen schienen", "variteks"], &[], "22.02.02.00.1"),
+    (&["sprunggelenkbandage", "variteks"], &[], "05.02.10.00.1"),
+    (&["knoechelbandage", "variteks"], &[], "05.02.10.00.1"),
+    (&["kniebandage mit flexiblen schienen", "variteks"], &[], "05.04.13.00.1"),
+    (&["kniebandage zur kreuzbandstuetzung", "variteks"], &[], "05.04.13.00.1"),
+    (&["offene kniebandage", "variteks"], &[], "05.04.12.00.1"),
+    (&["kniebandage", "variteks"], &[], "05.04.10.00.1"),
+    (&["knieorthese", "variteks"], &[], "22.04.01.00.1"),
+    (&["kniestabilisierungsorthese", "variteks"], &[], "22.04.01.00.1"),
+    (&["ringsplint", "variteks"], &[], "22.06.01.00.1"),
+    (&["tennisellbogenbandage", "variteks"], &[], "22.08.06.00.1"),
+    (&["ellbogenbandage mit silikon", "variteks"], &[], "05.08.07.00.1"),
+    (&["ellbogenbandage", "variteks"], &[], "05.08.05.00.1"),
+    (&["velpau", "variteks"], &[], "22.09.01.00.1"),
+    (&["schulterbandage", "variteks"], &[], "05.09.05.00.1"),
+    // North Coast Medical (Norco / Comfort Cool), likewise.
+    (&["buddy strap", "north coast medical"], &[], "22.06.01.00.1"),
+    (&["finger spring orthotic", "north coast medical"], &[], "22.06.05.00.1"),
+    (&["pip spring extension", "north coast medical"], &[], "22.06.05.00.1"),
+    (&["finger extension tube", "north coast medical"], &[], "22.06.03.00.1"),
+    (&["thumb cmc abduction orthosis", "north coast medical"], &[], "22.07.01.00.1"),
+    (&["open elbow support", "north coast medical"], &[], "05.08.05.00.1"),
+    (&["progress elbow", "north coast medical"], &[], "22.08.03.00.1"),
+    // Single rows: medi and Orthoservice arm slings.
+    (&["^medi shoulder sling", "medi se & co"], &[], "22.09.01.00.1"),
+    (&["sling up2", "orthoservice"], &[], "05.10.01.00.1"),
+    (&["sling-up", "orthoservice"], &[], "05.10.01.00.1"),
+    // Dealfa (forni / Touchmed dressings; the Meditrade / Fuhrmann / Fink & Walter / Zhende precedents).
+    // The size is picked by route_dimension; "rx" = X-ray thread, excluded.
+    (&["fixiervlies", "dealfa"], &[], "35.01.09.30.1"),
+    (&["schlinggaze", "dealfa"], &[], "35.01.06.01.1"),
+    (&["gaze-faltkompresse", "dealfa"], &["rx"], "35.01.01.20.1"),
+    (&["gazekompresse", "unsteril", "dealfa"], &["rx"], "35.01.01.20.1"),
+    (&["gazekompresse", "steril", "dealfa"], &["rx"], "35.01.01.01.1"),
+    (&["vlieskompresse", "dealfa"], &["steril", "rx"], "35.01.01.20.1"),
+    (&["pe-pflaster", "dealfa"], &[], "35.01.10.10.1"),
+    (&["pore +pad", "dealfa"], &[], "35.01.10.10.1"),
+    (&["hydrocolloidverband", "dealfa"], &[], "35.05.02.01.1"),
+    (&["polyurethanschaumverband", "dealfa"], &[], "35.05.03.01.1"),
     // --- 30.12.2026: United Sports Brands (McDavid / Shock Doctor), serial sports supports off the
     // ch. 23 Massorthesen codes; the device name carries the construction (readings).
     (&["knee strap patella", "united sports brands"], &[], "22.04.10.00.1"),
@@ -5422,6 +5519,8 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["^bort mobidig", "bort gmbh"], &[], "22.06.05.00.1"),
     (&["^bort generation rueckenorthese", "bort gmbh"], &[], "22.15.01.00.1"),
     (&["^bort dorsoxpress 1", "bort gmbh"], &[], "05.14.02.00.1"),
+    // Sacroiliac orthosis (the Schiebler ISG precedent, 31.12.2026).
+    (&["^bort dorsoxpress isg", "bort gmbh"], &[], "22.11.01.00.1"),
     (&["^bort dorsoxpress", "bort gmbh"], &[], "22.15.01.00.1"),
     (&["^bort stabiloplus ueberbrueckungsorthese", "bort gmbh"], &[], "22.15.01.00.1"),
     (&["^bort rueckenbandage fuer schwangere", "bort gmbh"], &[], "05.14.05.00.1"),
@@ -5494,6 +5593,8 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["low-profile gastrostomy"], &[], "03.01.06.01.1"),
     (&["gastrostomy replacement tube"], &[], "03.01.06.00.1"),
     (&["gastrostomy feeding tube"], &[], "03.01.06.00.1"),
+    (&["balloon g-tube", "applied medical technology"], &[], "03.01.06.00.1"),
+    (&["balloon stoma measurement device", "applied medical technology"], &[], "03.01.06.02.1"),
     // 28.12.2026: forni-flac urine bags (Changshu Taining) had scored to 03.07.02.04 Rueckschlagventil
     // or lost sterile / bed vs. leg. Readings: 750 ml and Bein = leg bag, 1500 / 2000 ml = bed bag.
     (&["panda", "changshu taining"], &[], "15.14.05.00.1"),
