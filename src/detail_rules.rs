@@ -183,6 +183,18 @@ mod tests {
     }
 
     #[test]
+    fn orthoservice_sat_and_accessories() {
+        let r = rules();
+        let d = |t: &str| decide(&r, "Orthoservice AG", "Y060308", "1322", t, "1322");
+        assert_eq!(d("LOW ORTHOSIS FOR STABILISING AND SUPPORTING THE LUMBAR SPINE, WITH RIGID AND THERMOFORMABLE PADS (REGULAR) "), Some(Some("22.14.01.00.1")));
+        assert_eq!(d("PADDED ORTHOSIS FOR STABILISING AND SUPPORTING THE DORSO-LUMBAR RACHIS, WITH RIGID AND THERMOFORMABLE PADS (MAN) "), Some(Some("22.15.01.00.1")));
+        assert_eq!(d("HIGH ORTHOSIS FOR FRAME DLS 2701 OR ILICROX 2702 (MAN) "), Some(None));
+        assert_eq!(d("PADDING "), Some(None));
+        assert_eq!(d("ELBOW BRACE WITH R.O.M HINGE "), None);
+        assert_eq!(d("LOW ELASTIC ORTHOSIS FOR STABILISING AND SUPPORTING THE LUMBAR SPINE, WITH THERMOFORMABLE PAD "), None);
+    }
+
+    #[test]
     fn zhende_film_and_fleece_dressings() {
         let r = rules();
         let d = |e: &str, n: &str| decide(&r, "Zhende Medical Co Ltd", e, "", "", n);

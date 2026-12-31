@@ -101,3 +101,14 @@ Zhende Medical Co Ltd;35.01.10.10.1;=718|=msce|=4762|=4764|=4768
 Zhende Medical Co Ltd;35.05.10.10.1;m04010202
 Zhende Medical Co Ltd;35.01.09.30.1;=1389
 Zhende Medical Co Ltd;35.01.09.01.1;m04010201
+# --- Orthoservice AG (Ro+Ten): accessories filed under the brace's trade name, and
+# the SAT corsets (reference 13xx, 27xx), whose trade name does not state the region
+Orthoservice AG;-;^accessory for|^neutral hand support|^padding|@for frame dls
+Orthoservice AG;22.15.01.00.1;^padded orthosis for stabilising and supporting the dorso-lumbar|^orthosis with anterior-posterior traction|^shoulder orthosis anterior-posterior traction
+Orthoservice AG;22.14.01.00.1;@with rigid and thermoformable pads
+# OBJECT line: one trade name for knee, wrist, calf and thigh
+Orthoservice AG;05.04.13.00.1;^neoprene patella-stabilising
+Orthoservice AG;22.04.01.00.1;^neoprene wraparound knee
+Orthoservice AG;05.04.12.00.1;@with open kneecap|^short tubular knee support with patellar
+Orthoservice AG;05.04.10.00.1;^short tubular knee support
+Orthoservice AG;05.07.11.00.1;^neoprene wrist brace with splint
