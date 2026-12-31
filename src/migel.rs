@@ -3804,6 +3804,9 @@ const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
     // UROTECH / UROVISION nephrostomy catheters -> 29.01.01 Stoma (the optimed / Argon precedent);
     // no company scope, UROVISION also files bladder catheters.
     &["nephrostomy catheters and sets nel"],
+    // Coloplast (Vortek, dilators, guidewires) and UROMED, maintainer decision 31.12.2026.
+    &["nephrostomy", "coloplast"],
+    &["nephrostomy", "uromed"],
     // Avanos BALLARD intensive-care suction -> 23.23.01 via "with Elbow".
     &["ballard*", "closed suction"],
     // AMT accessories of the MiniACE / MiniSPC / G-JET buttons; the rest of the range is enteral
@@ -3989,6 +3992,27 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["thumb cmc abduction orthosis", "north coast medical"], &[], "22.07.01.00.1"),
     (&["open elbow support", "north coast medical"], &[], "05.08.05.00.1"),
     (&["progress elbow", "north coast medical"], &[], "22.08.03.00.1"),
+    // 31.12.2026, second pass (constructions per dealer pages): wrist and thumb braces with stays,
+    // neoprene CMC wraps without a stay, turnbuckle mobilisers, spring PIP splints.
+    (&["dema grip", "north coast medical"], &[], "35.01.08.01.1"),
+    (&["dema wrap", "north coast medical"], &[], "35.01.07.20.1"),
+    (&["d-ring", "wrist", "north coast medical"], &[], "22.07.01.00.1"),
+    (&["gladiator", "north coast medical"], &[], "22.07.01.00.1"),
+    (&["ulnar/dorsal wrist", "north coast medical"], &[], "22.07.01.00.1"),
+    (&["thumb spica", "north coast medical"], &[], "22.07.01.00.1"),
+    (&["ulnar drift support", "north coast medical"], &[], "22.07.01.00.1"),
+    (&["cmc restriction", "north coast medical"], &[], "05.07.01.00.1"),
+    (&["ulnar booster", "north coast medical"], &[], "05.07.11.00.1"),
+    (&["long wrist wrap", "north coast medical"], &[], "05.07.10.00.1"),
+    (&["short wrist wrap", "north coast medical"], &[], "05.07.10.00.1"),
+    (&["wide wrist wrap", "north coast medical"], &[], "05.07.10.00.1"),
+    (&["pip extension orthotic", "north coast medical"], &[], "22.06.05.00.1"),
+    (&["ultra-ortho", "north coast medical"], &[], "22.07.03.00.1"),
+    (&["elbow component", "north coast medical"], &[], "22.08.05.00.1"),
+    (&["hand component", "north coast medical"], &[], "22.07.05.00.1"),
+    (&["wrist", "turnbuckle", "north coast medical"], &[], "22.07.05.00.1"),
+    (&["ulnar nerve elbow", "north coast medical"], &[], "22.08.03.00.1"),
+    (&["splitter", "north coast medical"], &[], "99.50.20.00.1"),
     // Single rows: medi and Orthoservice arm slings.
     (&["^medi shoulder sling", "medi se & co"], &[], "22.09.01.00.1"),
     (&["sling up2", "orthoservice"], &[], "05.10.01.00.1"),
