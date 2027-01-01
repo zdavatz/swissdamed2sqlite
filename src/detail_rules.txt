@@ -112,3 +112,48 @@ Orthoservice AG;22.04.01.00.1;^neoprene wraparound knee
 Orthoservice AG;05.04.12.00.1;@with open kneecap|^short tubular knee support with patellar
 Orthoservice AG;05.04.10.00.1;^short tubular knee support
 Orthoservice AG;05.07.11.00.1;^neoprene wrist brace with splint
+# --- 01.01.2027. Omnifix EN: the syringe volume is in the article number
+B. Braun Melsungen AG;03.01.07.03.1;=4618010
+B. Braun Melsungen AG;03.01.07.04.1;=4618020
+# TIDI catheter securement: the catheter is named in the description only
+TIDI Products, LLC;03.07.04.02.1;@picc
+# Medeco Klinipress / Klinion: the non-sterile dressings (no unsterile position), sterility only in the details
+Medeco B.V.;-;=176000|=176001|=176002|=170072|=170070|=170073|=170067|=170069|=170075|=40170094
+# ORLIMAN S.L.U.: serial orthoses; the list carries only the Spanish product group, the product is in the
+# description. Codes are readings from the product name and group (ch. 22 audit policy).
+ORLIMAN S.L.U.;-;^adult-size orthotics|^wedges for walker|^walker insole|^thumb accessory|^breathable upper back|^functional elastic thigh|^orthosis for lower limb
+ORLIMAN S.L.U.;26.01.04.02.1;^post-operative shoe
+ORLIMAN S.L.U.;22.03.05.00.1;^pediatric ankle foot orthosis|^leaf spring orthosis|^orthosis for foot drop|^a.f.o.-droop
+ORLIMAN S.L.U.;22.03.01.00.1;^brace for nighttime plantar
+ORLIMAN S.L.U.;22.02.02.00.1;^ankle brace orliman one plus|^ankle support
+ORLIMAN S.L.U.;05.02.10.00.1;^black ankle brace|^functional elastic ankle|^anckle support
+ORLIMAN S.L.U.;22.04.04.00.1;^long rom hinged|^short rom hinged|^knee orthesis adjustable w/blocking
+ORLIMAN S.L.U.;22.04.03.00.1;^three panels knee|^knee immobili
+ORLIMAN S.L.U.;22.04.02.00.1;^rom knee brace
+ORLIMAN S.L.U.;22.04.01.00.1;^polycent|^opened polycen|^lateral control knee|^long wrap around knee|^short wrap around knee|^knee suport w/lateral
+ORLIMAN S.L.U.;05.04.13.00.1;^knee support w/ flexible hinges|^knee support w/lateral|^knee support open kneecap with stay|^open patella knee brace rod|^funct.elast.knee brace with st|^palumbo
+ORLIMAN S.L.U.;05.04.12.00.1;^flexible knee brace with sil|^knee support w/opened patella
+ORLIMAN S.L.U.;05.04.10.00.1;^functional elast knee|^quilted knee
+ORLIMAN S.L.U.;22.04.10.00.1;^patellar knee band
+ORLIMAN S.L.U.;05.08.07.00.1;^elastic elbow brace w/gel
+ORLIMAN S.L.U.;05.08.08.00.1;^elbow brace with fixation strap
+ORLIMAN S.L.U.;22.08.03.00.1;^elbow immobilizator
+ORLIMAN S.L.U.;22.08.06.00.1;^epincondylitis
+ORLIMAN S.L.U.;22.09.03.00.1;^abductor shoulder sling
+ORLIMAN S.L.U.;22.09.01.00.1;^immobilising sling|^shoulder immobilising sling
+ORLIMAN S.L.U.;05.09.05.00.1;^functional elastic shoulder|^neoprene shoulder
+# no serial upper-arm position (the ErixHumerus precedent)
+ORLIMAN S.L.U.;23.24.01.00.1;^humerus brace
+ORLIMAN S.L.U.;22.06.03.00.1;^immobilising frog finger|^stack splints
+ORLIMAN S.L.U.;22.07.03.00.1;^plastic hand orthosis|^wrist s.palm/dors|^malleable aluminium thumb|^trans. thumb inmobilizing
+ORLIMAN S.L.U.;22.07.01.00.1;^long wrist|^long b/hand|^left wrist band|^right wrist band|^wrist band|^wrist s. palmar|^immob wrist support|^wrist support with thumb|^breathable thumb|^manutec fix rizart
+ORLIMAN S.L.U.;22.15.01.00.1;^evotec dorso-lumbar|^dorso-lumbar support
+ORLIMAN S.L.U.;22.14.01.00.1;^reinforced lumbar|^reinf. lumbar|^star brace dynamic
+ORLIMAN S.L.U.;05.14.01.00.1;^lumbar support belt|^high lumbar support belt|^abdomen pendulum|^pend.abd. back|^pendulous abd.
+ORLIMAN S.L.U.;05.14.05.00.1;^maternity back|^pregnancy back
+ORLIMAN S.L.U.;22.11.01.00.1;^sacroiliac belt|^maternity sacro
+ORLIMAN S.L.U.;29.01.01.00.1;^ostomized back
+ORLIMAN S.L.U.;05.13.02.00.1;^thoracic band|^two bands costal
+ORLIMAN S.L.U.;05.11.10.00.1;^4 bands abdomial
+ORLIMAN S.L.U.;22.13.02.00.1;^jewet|^sternotech
+ORLIMAN S.L.U.;22.05.02.00.1;^pavlik

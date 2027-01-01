@@ -123,11 +123,44 @@ mod tests {
             assert!(x.tokens.iter().all(|t| t.len() > 2), "empty token in {:?}", x.tokens);
             assert!(x.tokens.iter().all(|t| *t == t.to_lowercase()), "upper case in {:?}", x.tokens);
         }
-        // Every position exists in the pinned MiGeL edition.
-        let items = crate::migel::parse_migel_items("tests/fixtures/migel.xlsx").unwrap();
+        // Every position exists in the MiGeL edition in force since 01.01.2027.
+        let items = crate::migel::parse_migel_items("tests/fixtures/migel_2027.xlsx").unwrap();
         for c in r.iter().filter_map(|x| x.code) {
             assert!(items.iter().any(|m| m.position_nr == c), "no position {c}");
         }
+    }
+
+    #[test]
+    fn rows_of_01_01_2027() {
+        let r = rules();
+        let pin = |c: &'static str| Some(Some(c));
+        let none = Some(None);
+        let o = |t: &str| decide(&r, "ORLIMAN S.L.U.", "Y061209", "", t, "");
+        // same product group, construction only in the description
+        assert_eq!(o("KNEE SUPPORT OPEN KNEECAP WITH STAY, size 1"), pin("05.04.13.00.1"));
+        assert_eq!(o("KNEE SUPPORT W/OPENED PATELLA, size 1"), pin("05.04.12.00.1"));
+        assert_eq!(o("POLYCENTRIC HINGED KNEE SUPPORT, size 1"), pin("22.04.01.00.1"));
+        assert_eq!(o("LONG ROM HINGED KNEE SUPPORT, size 1"), pin("22.04.04.00.1"));
+        assert_eq!(o("LUMBAR SUPPORT BELT (GREY), size 2"), pin("05.14.01.00.1"));
+        assert_eq!(o("REINFORCED LUMBAR SUPPORT BELT, size 2"), pin("22.14.01.00.1"));
+        assert_eq!(o("ANKLE SUPPORT, size 2"), pin("22.02.02.00.1"));
+        assert_eq!(o("BLACK ANKLE BRACE, size 2"), pin("05.02.10.00.1"));
+        assert_eq!(o("HUMERUS BRACE IN THERMOPLASTIC, size 2"), pin("23.24.01.00.1"));
+        assert_eq!(o("WEDGES FOR WALKER, size 2"), none);
+        assert_eq!(o("ADULT-SIZE ORTHOTICS AND PLASTER COVER - LONG ARM, one size"), none);
+        // no rule: walkers, arm slings and abdominal bands stay with the matcher
+        assert_eq!(o("FIX AIR WALKER, size 2"), None);
+        assert_eq!(o("ARM SLING, size 2"), None);
+        // TIDI names the PICC only in the description; Medeco states sterility only in the details
+        let t = |t: &str| decide(&r, "TIDI Products, LLC", "M04010299", "", t, "");
+        assert_eq!(t("for Bard® PICC and CVC"), pin("03.07.04.02.1"));
+        assert_eq!(t("for Medcomp® Dialysis Catheter"), None);
+        let m = |n: &str| decide(&r, "Medeco B.V.", "M040204", "", "", n);
+        assert_eq!(m("170072"), none);
+        assert_eq!(m("170002"), None);
+        let b = |n: &str| decide(&r, "B. Braun Melsungen AG", "A020108", "", "", n);
+        assert_eq!(b("4618010-07"), pin("03.01.07.03.1"));
+        assert_eq!(b("4618020-07"), pin("03.01.07.04.1"));
     }
 
     #[test]

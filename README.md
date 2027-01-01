@@ -256,7 +256,7 @@ The nested `udiDis` array from the UDI API is flattened: each UDI DI entry becom
 - **Lookup CHRN** — finds all SRNs for a given CHRN (e.g. `CHRN-AR-20000807`). Downloads actors, matches by `chrn` field, fetches mandate details (which contain SRN), outputs timestamped CSV
 - **Google Drive** — uploads CSV to Google Drive using a service account .p12 key with domain-wide delegation (`--gdrive --gdrive-sub user@domain.com`)
 - **Email** — sends CSV as attachment via Gmail API using the same service account delegation (`--mailto recipient@example.com --gdrive-sub user@domain.com`). Non-ASCII subject lines (umlauts etc.) are RFC 2047 encoded.
-- **MiGeL** — matches UDI devices against MiGeL (Mittel- und Gegenständeliste) codes (~205,810 of ~1,983,700 rows, category-level precision ~99.9%; the MiGeL edition in force is picked from the BAG page on every run, currently per 01.07.2026 (the pre-published 01.01.2027 edition takes over on 01.01.2027)) in three layers:
+- **MiGeL** — matches UDI devices against MiGeL (Mittel- und Gegenständeliste) codes (~214,470 of ~2,042,200 rows, category-level precision ~99.9%; the MiGeL edition in force is picked from the BAG page on every run, currently per 01.01.2027) in three layers:
   0. **EMDN limb-prosthesis layer** — udiDis whose EMDN code is `Y0618` / `Y0624` (upper / lower limb prostheses, read from the newest `udi_details_*.db`) go straight to `24.03.01.00.1` *Prothesen der Extremitäten*; ~14,600 rows (Ottobock, Alps South, Steeper, …). In the daily `--migel` run the details update now runs before the PNG / LinkedIn step, and the layer is re-applied to same-day filings.
   0b. **Detail rules** (`src/detail_rules.txt`) — for registrants whose list rows do not name the product (DJO): the `additionalDescription` of the details DB decides the position, or marks the row as a spare part that never matches. ~4,000 rows.
   1. **GTIN overrides** from `db/sigvaris_shop_*.db` (built by `--sigvaris-shop`) take precedence. Each variant is mapped to its exact MiGeL code (or explicit skip for Stützstrumpf / Anti-Thrombose / Reisestrumpf / Klasse 1, per BAG Kap. 17). ~7,900 SIGVARIS rows mapped this way.
@@ -268,11 +268,11 @@ The nested `udiDis` array from the UDI API is flattened: each UDI DI entry becom
 
 ### MiGeL Matching Results
 
-![MiGeL Matching Stats](png/swissdamed_migel_stats_16h28.31.12.2026.png)
+![MiGeL Matching Stats](png/swissdamed_migel_stats_09h44.01.01.2027.png)
 
 ### Triage Status Sheet
 
-Public-vs-professional / shop-sellability status of the swissdamed corpus — see the latest sheet: [**swissdamed_triage_status_31.12.2026.pdf**](pdf/swissdamed_triage_status_31.12.2026.pdf) (`--status-pdf`, two pages: status + nomenclature legend with source links). All figures are pulled live from the newest `udi_details_*.db`; each distribution share also shows its change in percentage points (`±X.XX Pp.`, two decimals, rendered smaller) versus the previous day's DB.
+Public-vs-professional / shop-sellability status of the swissdamed corpus — see the latest sheet: [**swissdamed_triage_status_01.01.2027.pdf**](pdf/swissdamed_triage_status_01.01.2027.pdf) (`--status-pdf`, two pages: status + nomenclature legend with source links). All figures are pulled live from the newest `udi_details_*.db`; each distribution share also shows its change in percentage points (`±X.XX Pp.`, two decimals, rendered smaller) versus the previous day's DB.
 
 ## Dependencies
 

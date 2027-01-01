@@ -258,6 +258,13 @@ const STOP_WORDS: &[&str] = &[
 /// (CLI) and src/gui.rs (GUI) — single source of truth, exact-string matching on
 /// `companyName`.
 pub const EXCLUDED_COMPANIES: &[&str] = &[
+    // 01.01.2027, each judged on its whole catalogue.
+    "Omnia S.r.l",                      // dental-surgery drapes, hose sets, gowns
+    "Harvard Dental International GmbH", // dental cements ("Ortho" -> 23.21.01)
+    "IZI Medical Products",             // biopsy and localisation needles
+    "TeDan Surgical Innovations, Inc.", // surgical retractors ("cervical" -> 22.12.01)
+    "Helmut Schwarz GmbH",              // medicine and feeding cups
+    "Eyelike GmbH",                     // lens care solutions only (the Soleko precedent)
     // 28.12.2026: reusable surgical instruments, bone plates and spinal cages ("cervical" -> 22.12.01).
     "Medicon Eg",
     // 28.12.2026: MR8 neurosurgery drill bits ("Transnasal Tool" -> 03.01.01).
@@ -3111,6 +3118,11 @@ fn keyword_score(
 /// which should NOT match any MiGeL code. These are checked against the
 /// combined DE+FR+IT text.
 const UNIVERSAL_EXCLUSIONS: &[&[&str]] = &[
+    // 01.01.2027 TIDI: drapes, sensor sheaths, mitts, hip protectors, Foley / peripheral / arterial
+    // securement. Universal, not company scope: its PICC / midline fixations are pinned and outrank this.
+    &["tidi products"],
+    // Sterisets X-ray-detectable abdominal swabs (the Medline XRD precedent).
+    &["swab abdominal xr"],
     // PRIM SPINAIR hip belt: an accessory of the spinal orthosis, no MiGeL position (13.11.2026).
     &["spinair hip belt"],
     // Bota "Ortho 515": no body region in any language (16.11.2026) — left unmatched.
@@ -5735,6 +5747,23 @@ const FORCED_MATCHES: &[(&[&str], &[&str], &str)] = &[
     (&["nutrisafe2", "bottle cap", "vygon"], &[], "03.01.07.09.1"),
     (&["nutrisafe2", "sampling", "vygon"], &[], "03.01.07.10.1"),
     (&["nutrisafe2", "adaptor", "vygon"], &[], "03.01.05.06.1"),
+    // 01.01.2027 AMT: buttons, button extension sets and pre-loaded G-tubes ("gastrost": one line is filed
+    // as "Gastrostromy"). Ahead of the generic gastrostomy pins, which would take the buttons as long tubes.
+    (&["low profile", "gastrost", "applied medical technology"], &[], "03.01.06.01.1"),
+    (&["enteral extension set", "applied medical technology"], &[], "03.01.06.04.1"),
+    (&["replacement gastrostomy tube", "applied medical technology"], &[], "03.01.06.00.1"),
+    (&["60ml enfit", "medicina"], &[], "03.01.07.05.1"),
+    (&["100ml enfit", "medicina"], &[], "03.01.07.06.1"),
+    // 01.01.2027: TIDI PICC / CVC / midline fixation (the VYGON Grip-Lok precedent). Stop-word: Italian "piccola".
+    (&["picc", "tidi products"], &["piccol"], "03.07.04.02.1"),
+    // Sterisets syringes prefilled with NaCl 0.9 % had scored to the empty Luer syringes.
+    (&["syringe", "nacl", "sterisets"], &[], "03.07.03.03.1"),
+    // Medeco sterile absorbent and aluminium-coated dressings off Superabsorber (Kingphar / Alumed precedents).
+    (&["klinipress alupad", "medeco"], &[], "35.01.02.01.1"),
+    (&["klinipress absorbent wound dressing", "medeco"], &[], "35.01.04.01.1"),
+    (&["klinipress exsupad", "medeco"], &[], "35.01.04.01.1"),
+    (&["klinipress novopad", "medeco"], &[], "35.01.04.01.1"),
+    (&["daumenorthese", "chw-technik"], &[], "22.07.01.00.1"),
     (&["gastrostomy", "extension set"], &[], "03.01.06.04.1"),
     (&["gastrostomy feeding tube extension"], &[], "03.01.06.04.1"),
     (&["low-profile gastrostomy"], &[], "03.01.06.01.1"),
